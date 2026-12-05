@@ -16,7 +16,7 @@ export default function About() {
           </div>
         </div>
         <Reveal>
-          <h2 className="h2">Technology. Security. Innovation samp.</h2>
+          <h2 className="h2">Technology. Security. Innovation.</h2>
           <p className="lead mt-6">GEMSHINE is an integrated IT and business solutions provider committed to helping businesses grow through innovative technology, reliable IT infrastructure, cybersecurity solutions and digital transformation.</p>
           <ul className="mt-9 grid gap-px bg-neon/20 sm:grid-cols-3">
             {[{ i: Cpu, t: "Technology" }, { i: ShieldCheck, t: "Security" }, { i: Lightbulb, t: "Innovation" }].map(({ i: Icon, t }) => (
