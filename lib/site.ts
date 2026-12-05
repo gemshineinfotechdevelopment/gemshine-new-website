@@ -38,10 +38,10 @@ export const nav = [
 ];
 
 export const services = [
-  { key: "security", title: "IT Support & Cyber Security Audit", items: ["IT Infrastructure Support", "Network Security", "Cyber Security Auditing", "System Administration", "IT Consultation", "Email Security & Phishing Attacks"] },
-  { key: "web", title: "Web Development", items: ["Corporate Website Development", "E-commerce Development", "Responsive Web Design", "Website Maintenance", "Custom Web Solutions"] },
-  { key: "marketing", title: "Digital Marketing & Brand Promotion", items: ["Digital Marketing", "Social Media Management", "Search Engine Optimization", "Brand Identity", "Online Promotion"] },
-  { key: "iso", title: "ISO Certification Assistance", items: ["ISO Certification Application Support", "Documentation Assistance", "Compliance Preparation", "Management System Documentation"] },
-  { key: "policy", title: "Policy & Documentation Support", items: ["IT Policy Creation", "Information Security Policies", "Company Documentation", "Standard Operating Procedures (SOP)", "Business Process Documentation"] },
+  { key: "security", slug: "it-support-cyber-security-audit", href: "/services/it-support-cyber-security-audit/", title: "IT Support & Cyber Security Audit", items: ["IT Infrastructure Support", "Network Security", "Cyber Security Auditing", "System Administration", "IT Consultation", "Email Security & Phishing Attacks"] },
+  { key: "web", slug: "web-development", href: "/services/web-development/", title: "Web Development", items: ["Corporate Website Development", "E-commerce Development", "Responsive Web Design", "Website Maintenance", "Custom Web Solutions"] },
+  { key: "marketing", slug: "digital-marketing-brand-promotion", href: "/services/digital-marketing-brand-promotion/", title: "Digital Marketing & Brand Promotion", items: ["Digital Marketing", "Social Media Management", "Search Engine Optimization", "Brand Identity", "Online Promotion"] },
+  { key: "iso", slug: "iso-certification-assistance", href: "/services/iso-certification-assistance/", title: "ISO Certification Assistance", items: ["ISO Certification Application Support", "Documentation Assistance", "Compliance Preparation", "Management System Documentation"] },
+  { key: "policy", slug: "policy-documentation-support", href: "/services/policy-documentation-support/", title: "Policy & Documentation Support", items: ["IT Policy Creation", "Information Security Policies", "Company Documentation", "Standard Operating Procedures (SOP)", "Business Process Documentation"] },
 ] as const;
 export type ServiceKey = (typeof services)[number]["key"];

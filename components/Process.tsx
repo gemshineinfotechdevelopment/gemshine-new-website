@@ -20,7 +20,7 @@ export default function Process() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 82%", end: "bottom 62%", scrub: 0.6 } });
       tl.fromTo(".line-x", { scaleX: 0 }, { scaleX: 1, ease: "none", duration: 4 }, 0).fromTo(".line-y", { scaleY: 0 }, { scaleY: 1, ease: "none", duration: 4 }, 0);
-      gsap.utils.toArray<HTMLElement>(".node").forEach((el, i) => tl.fromTo(el, { filter: "grayscale(1) brightness(.6)", scale: 0.85 }, { filter: "grayscale(0) brightness(1)", scale: 1, duration: 0.6 }, i * 1.1));
+      gsap.utils.toArray<HTMLElement>(".node").forEach((el, i) => tl.fromTo(el, { opacity: 0.45, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6 }, i * 1.1));
     });
     return () => mm.revert();
   }, []);

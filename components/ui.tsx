@@ -34,7 +34,7 @@ export function Button({ href, children, ghost, className = "" }: { href: string
 /** Scroll reveal. Used for section headings and key blocks only. */
 export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   return (
-    <motion.div className={`reveal ${className ?? ""}`} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, delay, ease: [0.2, 0.7, 0.2, 1] }}>
+    <motion.div className={`reveal ${className ?? ""}`} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px 0px -20px 0px" }} transition={{ duration: 0.38, delay, ease: [0.2, 0.7, 0.2, 1] }}>
       {children}
     </motion.div>
   );
@@ -53,5 +53,5 @@ export function CursorGlow() {
     window.addEventListener("pointermove", move, { passive: true });
     return () => window.removeEventListener("pointermove", move);
   }, []);
-  return <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-30 h-[440px] w-[440px] rounded-full opacity-0 mix-blend-screen" style={{ background: "radial-gradient(circle, rgb(0 163 255 / .11), transparent 65%)" }} />;
+  return <div ref={ref} aria-hidden className="pointer-events-none fixed left-0 top-0 z-30 h-[440px] w-[440px] rounded-full opacity-0 mix-blend-screen will-change-transform" style={{ background: "radial-gradient(circle, rgb(0 163 255 / .11), transparent 65%)" }} />;
 }

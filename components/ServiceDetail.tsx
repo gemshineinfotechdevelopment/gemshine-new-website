@@ -1,0 +1,374 @@
+"use client";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  Activity,
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BarChart3,
+  BookOpen,
+  Briefcase,
+  Check,
+  ChevronDown,
+  ClipboardCheck,
+  Code2,
+  Compass,
+  FileCheck2,
+  FileText,
+  Globe,
+  Headset,
+  Layers,
+  Layout,
+  Lock,
+  Mail,
+  MailWarning,
+  Megaphone,
+  MessageCircle,
+  Network,
+  PenTool,
+  Phone,
+  Rocket,
+  Search,
+  Server,
+  Settings2,
+  Share2,
+  ShieldAlert,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Target,
+  Users,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
+import ContactForm from "./ContactForm";
+import { Magnetic, Reveal } from "./ui";
+import Visual from "./Visual";
+import { serviceDetails, type DetailIcon, type ServiceCapability } from "@/lib/service-details";
+import { fullAddress, services, site, whatsappUrl } from "@/lib/site";
+
+const iconMap: Record<DetailIcon, LucideIcon> = {
+  activity: Activity,
+  award: Award,
+  barChart: BarChart3,
+  bookOpen: BookOpen,
+  briefcase: Briefcase,
+  clipboardCheck: ClipboardCheck,
+  code2: Code2,
+  compass: Compass,
+  fileCheck2: FileCheck2,
+  fileText: FileText,
+  globe: Globe,
+  headset: Headset,
+  layers: Layers,
+  layout: Layout,
+  lock: Lock,
+  mail: Mail,
+  mailWarning: MailWarning,
+  megaphone: Megaphone,
+  network: Network,
+  penTool: PenTool,
+  rocket: Rocket,
+  search: Search,
+  server: Server,
+  settings2: Settings2,
+  share2: Share2,
+  shieldAlert: ShieldAlert,
+  shieldCheck: ShieldCheck,
+  shoppingBag: ShoppingBag,
+  sparkles: Sparkles,
+  target: Target,
+  users: Users,
+  wrench: Wrench,
+};
+
+function CapabilityCard({ cap, index }: { cap: ServiceCapability; index: number }) {
+  const Icon = iconMap[cap.icon];
+  return (
+    <Reveal delay={(index % 3) * 0.04} className="h-full">
+      <article className="edge facet h-full [--c:24px]">
+        <div className="facet flex h-full flex-col bg-[#04102b] p-6 [--c:24px] sm:p-7">
+          <div className="flex items-center gap-3.5">
+            <div className="grid h-12 w-12 shrink-0 place-items-center border border-cyan/40 bg-cyber/15 shadow-[0_0_20px_rgb(0_102_255/.3)]">
+              <Icon className="h-6 w-6 text-cyan" aria-hidden />
+            </div>
+            <h3 className="text-xl font-semibold leading-snug">{cap.title}</h3>
+          </div>
+          <p className="mt-4 text-[0.95rem] leading-relaxed text-mist">{cap.summary}</p>
+          <ul className="mt-5 space-y-2.5 text-[0.93rem] text-white/90">
+            {cap.includes.map((item) => (
+              <li key={item} className="flex gap-2.5">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-cyan" aria-hidden />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto pt-6">
+            <div className="border-t border-neon/20 pt-4 text-sm">
+              <span className="font-semibold text-cyan">Business impact: </span>
+              <span className="text-mist">{cap.outcome}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
+
+export default function ServiceDetail({ slug }: { slug: string }) {
+  const detail = serviceDetails[slug];
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  if (!detail) return null;
+
+  const EyebrowIcon = iconMap[detail.eyebrowIcon];
+  const otherServices = services.filter((s) => s.slug !== detail.slug);
+
+  return (
+    <main id="main">
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-midnight pb-20 pt-32 sm:pb-28 sm:pt-36">
+        <div aria-hidden className="aurora absolute inset-0" />
+        <div aria-hidden className="grid-bg absolute inset-0 opacity-70" />
+        <div className="wrap relative z-10">
+          <Link href="/#services" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan transition-colors hover:text-white">
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            Back to All Services
+          </Link>
+
+          <div className="mt-6 grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
+            <div>
+              <p className="inline-flex items-center gap-2 border border-cyan/35 bg-cyber/15 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-cyan">
+                <EyebrowIcon className="h-4 w-4" aria-hidden />
+                {detail.eyebrow}
+              </p>
+              <h1 className="mt-5 text-[clamp(2.1rem,5vw,3.9rem)] font-bold leading-[1.08] tracking-[-0.025em]">
+                <span className="bg-gradient-to-br from-white via-white to-[#8fdcff] bg-clip-text text-transparent">
+                  {detail.title}
+                </span>
+              </h1>
+              <p className="lead mt-6">{detail.heroSummary}</p>
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+                <Magnetic glow>
+                  <a href="#service-enquiry" className="btn btn-primary facet w-full sm:w-auto">
+                    {detail.primaryCtaLabel}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </a>
+                </Magnetic>
+                <Magnetic>
+                  <a href={whatsappUrl(detail.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost facet w-full sm:w-auto">
+                    <MessageCircle className="h-4 w-4 text-cyan" aria-hidden />
+                    Chat on WhatsApp
+                  </a>
+                </Magnetic>
+              </div>
+              <nav aria-label="On this page" className="mt-8 flex flex-wrap gap-2.5 text-sm">
+                {[
+                  [detail.sections[0].title.split(" ")[0] + " Overview", `#${detail.sections[0].id}`],
+                  [detail.sections[1].title.split(" ")[0] + " Details", `#${detail.sections[1].id}`],
+                  ["Our Process", "#process"],
+                  ["Deliverables", "#deliverables"],
+                  ["FAQ", "#faq"],
+                ].map(([label, href]) => (
+                  <a key={href} href={href} className="border border-neon/25 bg-white/[0.03] px-3.5 py-2 font-semibold text-mist transition-colors hover:border-cyan/60 hover:text-cyan">
+                    {label}
+                  </a>
+                ))}
+              </nav>
+            </div>
+
+            <div className="edge facet [--c:28px]">
+              <div className="glass facet p-6 [--c:28px] sm:p-8">
+                <Visual variant="icon" icon={detail.key} className="relative mx-auto h-44 w-full" />
+                <h2 className="mt-2 text-center font-display text-lg font-semibold text-white">{detail.showcaseTitle}</h2>
+                <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {detail.showcasePillars.map((pillar) => (
+                    <div key={pillar.label} className="border border-neon/25 bg-midnight/70 p-4">
+                      <p className="text-xs font-bold uppercase tracking-[0.12em] text-cyan">{pillar.label}</p>
+                      <p className="mt-1.5 text-sm text-mist">{pillar.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Capability Sections (Part 1 & Part 2) */}
+      {detail.sections.map((section, sectionIdx) => {
+        const isSecond = sectionIdx === 1;
+        const gridCols = section.capabilities.length === 2 ? "lg:grid-cols-2" : "lg:grid-cols-3";
+        return (
+          <section key={section.id} id={section.id} className={`relative py-24 sm:py-28 ${isSecond ? "bg-midnight" : "bg-abyss"}`}>
+            {isSecond && <div aria-hidden className="grid-bg absolute inset-0 opacity-40" />}
+            <div className="wrap relative">
+              <Reveal>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-cyan">{section.eyebrow}</p>
+                <h2 className="h2 mt-2">{section.title}</h2>
+                <p className="lead mt-4">{section.lead}</p>
+              </Reveal>
+              <div className={`mt-12 grid gap-6 ${gridCols}`}>
+                {section.capabilities.map((cap, i) => (
+                  <CapabilityCard key={cap.title} cap={cap} index={i} />
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      })}
+
+      {/* Process */}
+      <section id="process" className="relative bg-abyss py-24 sm:py-28">
+        <div className="wrap">
+          <Reveal>
+            <h2 className="h2">{detail.processTitle}</h2>
+            <p className="lead mt-4">{detail.processLead}</p>
+          </Reveal>
+          <ol className="relative mt-14 grid gap-10 lg:grid-cols-4 lg:gap-8">
+            <li aria-hidden className="absolute left-8 right-[18%] top-8 hidden h-0.5 bg-gradient-to-r from-cyan to-cyber shadow-[0_0_14px_#00a3ff] lg:block" />
+            {detail.steps.map(({ n, title, icon, desc }) => {
+              const Icon = iconMap[icon];
+              return (
+                <li key={n} className="relative flex gap-5 lg:block">
+                  <div className="relative grid h-16 w-16 shrink-0 place-items-center">
+                    <span className="absolute inset-[9px] rotate-45 border border-cyan bg-[#051a45] shadow-[0_0_24px_rgb(0_163_255/.6)]" />
+                    <Icon className="relative h-6 w-6 text-cyan" aria-hidden />
+                  </div>
+                  <div className="lg:mt-7">
+                    <h3 className="text-lg font-semibold">
+                      <span className="mr-2.5 text-neon">{n}</span>
+                      {title}
+                    </h3>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-mist">{desc}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+
+      {/* Deliverables */}
+      <section id="deliverables" className="relative bg-midnight py-24 sm:py-28">
+        <div className="wrap">
+          <Reveal>
+            <h2 className="h2">What You Receive</h2>
+            <p className="lead mt-4">{detail.deliverablesLead}</p>
+          </Reveal>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {detail.deliverables.map((d, i) => {
+              const Icon = iconMap[d.icon];
+              return (
+                <Reveal key={d.title} delay={(i % 3) * 0.06}>
+                  <div className="edge facet h-full [--c:18px]">
+                    <div className="facet h-full bg-[#04102b] p-6 [--c:18px]">
+                      <Icon className="h-6 w-6 text-cyan" aria-hidden />
+                      <h3 className="mt-4 text-lg font-semibold">{d.title}</h3>
+                      <p className="mt-2 text-[0.95rem] leading-relaxed text-mist">{d.text}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="relative bg-abyss py-24 sm:py-28">
+        <div className="wrap !max-w-4xl">
+          <Reveal>
+            <h2 className="h2">Frequently Asked Questions</h2>
+            <p className="lead mt-4">{detail.faqLead}</p>
+          </Reveal>
+          <div className="mt-10 space-y-3">
+            {detail.faqs.map((item, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div key={item.q} className="edge facet [--c:14px]">
+                  <div className="facet bg-[#04102b] [--c:14px]">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? null : i)}
+                      className="flex min-h-16 w-full cursor-pointer items-center justify-between gap-4 px-6 py-4 text-left font-display font-semibold transition-colors hover:text-cyan"
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown className={`h-5 w-5 shrink-0 text-cyan transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} aria-hidden />
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22 }}
+                          className="overflow-hidden"
+                        >
+                          <p className="border-t border-neon/15 px-6 pb-5 pt-4 text-[0.95rem] leading-relaxed text-mist">{item.a}</p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Direct Service Enquiry & Other Services */}
+      <section id="service-enquiry" className="relative border-t border-neon/25 bg-midnight py-24 sm:py-28">
+        <div aria-hidden className="aurora absolute inset-0 opacity-65" />
+        <div className="wrap relative">
+          <div className="grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+            <div>
+              <Reveal>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-cyan">Get Started</p>
+                <h2 className="h2 mt-2">{detail.enquiryTitle}</h2>
+                <p className="lead mt-4">{detail.enquiryLead}</p>
+              </Reveal>
+              <div className="mt-7 space-y-2 text-mist">
+                <a href={site.phoneHref} className="flex min-h-11 items-center gap-3 text-white hover:text-cyan">
+                  <Phone className="h-5 w-5 shrink-0 text-cyan" aria-hidden />
+                  {site.phone}
+                </a>
+                <a href={`mailto:${site.email}`} className="flex min-h-11 items-center gap-3 break-all text-white hover:text-cyan">
+                  <Mail className="h-5 w-5 shrink-0 text-cyan" aria-hidden />
+                  {site.email}
+                </a>
+                <p className="pt-2 text-sm text-mist">{fullAddress}</p>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a href={whatsappUrl(detail.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost facet">
+                  <MessageCircle className="h-5 w-5 text-cyan" aria-hidden />
+                  WhatsApp Us Directly
+                </a>
+                <Link href="/#services" className="btn btn-ghost facet">
+                  <ArrowLeft className="h-4 w-4 text-cyan" aria-hidden />
+                  All Services
+                </Link>
+              </div>
+              <div className="mt-10 border-t border-neon/20 pt-6">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-cyan">Explore Other Services</p>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {otherServices.map((s) => (
+                    <li key={s.key}>
+                      <Link href={s.href} className="inline-flex min-h-10 items-center gap-1.5 border border-neon/25 bg-white/[0.03] px-3 py-1.5 text-sm font-medium text-mist transition-colors hover:border-cyan/60 hover:text-cyan">
+                        {s.title}
+                        <ArrowRight className="h-3.5 w-3.5 text-cyan" aria-hidden />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <ContactForm initialMode="business" initialService={detail.title} />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

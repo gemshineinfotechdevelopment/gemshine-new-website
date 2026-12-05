@@ -30,8 +30,8 @@ export default function Hero() {
   useEffect(() => {
     const mm = gsap.matchMedia(root);
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".hero-in", { y: 34, opacity: 0, duration: 1, stagger: 0.12, ease: "power3.out", delay: 0.15 });
-      gsap.from(".hero-panel", { scale: 0.85, opacity: 0, duration: 0.9, stagger: 0.18, delay: 1, ease: "back.out(1.6)" });
+      gsap.from(".hero-in", { y: 20, opacity: 0, duration: 0.45, stagger: 0.06, ease: "power3.out" });
+      gsap.from(".hero-panel", { scale: 0.92, opacity: 0, duration: 0.45, stagger: 0.08, delay: 0.25, ease: "back.out(1.4)" });
     });
     mm.add("(prefers-reduced-motion: no-preference) and (pointer: fine)", () => {
       const items = gsap.utils.toArray<HTMLElement>(".hero-float");

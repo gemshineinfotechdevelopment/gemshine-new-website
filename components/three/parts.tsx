@@ -34,9 +34,9 @@ export function Globe({ radius, dots }: { radius: number; dots: number }) {
         <lineSegments><bufferGeometry><bufferAttribute attach="attributes-position" args={[grid, 3]} /></bufferGeometry>
           <lineBasicMaterial color={BLUE} transparent opacity={0.26} depthWrite={false} /></lineSegments>
       </group>
-      <mesh><sphereGeometry args={[radius * 0.975, 48, 48]} /><meshStandardMaterial color="#031233" transparent opacity={0.82} roughness={0.55} metalness={0.4} /></mesh>
+      <mesh><sphereGeometry args={[radius * 0.975, 32, 24]} /><meshStandardMaterial color="#031233" transparent opacity={0.82} roughness={0.55} metalness={0.4} /></mesh>
       <mesh scale={1.09}>
-        <sphereGeometry args={[radius, 48, 48]} />
+        <sphereGeometry args={[radius, 32, 24]} />
         <shaderMaterial transparent depthWrite={false} side={THREE.BackSide} blending={THREE.AdditiveBlending}
           vertexShader="varying vec3 n; void main(){ n = normalize(normalMatrix*normal); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }"
           fragmentShader="varying vec3 n; void main(){ float i = pow(clamp(-n.z*2.2,0.,1.),1.8); gl_FragColor = vec4(0.,0.48,1.,i*0.55); }" />
@@ -57,7 +57,7 @@ export function Network({ radius, count }: { radius: number; count: number }) {
       for (let i = 0; i < 12 && (a.distanceTo(b) < radius * 0.5 || a.distanceTo(b) > radius * 1.6); i++) b = pick();
       const mid = a.clone().add(b).normalize().multiplyScalar(radius * (1.12 + a.distanceTo(b) * 0.09));
       const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
-      return { curve, tube: new THREE.TubeGeometry(curve, 40, 0.006, 4), offset: r(), speed: 0.12 + r() * 0.2 };
+      return { curve, tube: new THREE.TubeGeometry(curve, 20, 0.006, 4), offset: r(), speed: 0.12 + r() * 0.2 };
     });
   }, [radius, count]);
   useFrame(({ clock }, dt) => {
@@ -94,12 +94,12 @@ export function Shield({ scale = 1, position = [0, 0, 0] as [number, number, num
   const scan = useRef<THREE.Mesh>(null);
   const geo = useMemo(() => {
     const ring = shieldShape(1);
-    ring.holes.push(new THREE.Path(shieldShape(0.86).getPoints(40)));
-    const rim = new THREE.ExtrudeGeometry(ring, { depth: 0.16, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.035, bevelSegments: 3, curveSegments: 32 });
-    const face = new THREE.ExtrudeGeometry(shieldShape(0.87), { depth: 0.05, bevelEnabled: false, curveSegments: 32 });
-    const holo = new THREE.BufferGeometry().setFromPoints(shieldShape(1.15).getPoints(48));
-    const inner = new THREE.BufferGeometry().setFromPoints(shieldShape(0.72).getPoints(48));
-    const check = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.38, 0.04], [-0.1, -0.27], [0.43, 0.36]].map(([x, y]) => new THREE.Vector3(x, y, 0)), false, "catmullrom", 0.02), 48, 0.065, 10);
+    ring.holes.push(new THREE.Path(shieldShape(0.86).getPoints(28)));
+    const rim = new THREE.ExtrudeGeometry(ring, { depth: 0.16, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.035, bevelSegments: 2, curveSegments: 18 });
+    const face = new THREE.ExtrudeGeometry(shieldShape(0.87), { depth: 0.05, bevelEnabled: false, curveSegments: 18 });
+    const holo = new THREE.BufferGeometry().setFromPoints(shieldShape(1.15).getPoints(32));
+    const inner = new THREE.BufferGeometry().setFromPoints(shieldShape(0.72).getPoints(32));
+    const check = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.38, 0.04], [-0.1, -0.27], [0.43, 0.36]].map(([x, y]) => new THREE.Vector3(x, y, 0)), false, "catmullrom", 0.02), 24, 0.065, 8);
     return { rim, face, holo, inner, check };
   }, []);
   useFrame(({ clock }) => {
@@ -110,7 +110,7 @@ export function Shield({ scale = 1, position = [0, 0, 0] as [number, number, num
   return (
     <group ref={ref} position={position} scale={scale} rotation={[0, -0.25, 0]}>
       <mesh geometry={geo.rim} position-z={-0.08} castShadow={castShadow}><meshStandardMaterial color="#0a74ff" metalness={0.75} roughness={0.22} emissive="#0040b0" emissiveIntensity={0.55} /></mesh>
-      <mesh geometry={geo.face} position-z={-0.03}><meshPhysicalMaterial color="#0b4fd6" transparent opacity={0.34} metalness={0.3} roughness={0.12} clearcoat={1} depthWrite={false} side={THREE.DoubleSide} /></mesh>
+      <mesh geometry={geo.face} position-z={-0.03}><meshStandardMaterial color="#0b4fd6" transparent opacity={0.38} metalness={0.45} roughness={0.18} depthWrite={false} side={THREE.DoubleSide} /></mesh>
       <lineLoop geometry={geo.holo} position-z={0.22}><lineBasicMaterial color={CYAN} transparent opacity={0.7} /></lineLoop>
       <lineLoop geometry={geo.inner} position-z={0.08}><lineBasicMaterial color={CYAN} transparent opacity={0.45} /></lineLoop>
       <mesh geometry={geo.check} position-z={0.14} castShadow={castShadow}><meshStandardMaterial color="#c9fbff" emissive={CYAN} emissiveIntensity={1.1} /></mesh>
@@ -126,7 +126,7 @@ export function Rings({ radius }: { radius: number }) {
     <group ref={ref}>
       {[[1.32, 0.2, 1], [1.08, -0.5, 1.08], [1.55, 0.55, 0.93]].map(([x, y, s], i) => (
         <group key={i} rotation={[x, y, i]}>
-          <mesh><torusGeometry args={[radius * s, 0.006, 6, 160, i ? Math.PI * 1.55 : Math.PI * 2]} /><meshBasicMaterial color={i === 1 ? CYAN : NEON} transparent opacity={0.55} /></mesh>
+          <mesh><torusGeometry args={[radius * s, 0.006, 6, 80, i ? Math.PI * 1.55 : Math.PI * 2]} /><meshBasicMaterial color={i === 1 ? CYAN : NEON} transparent opacity={0.55} /></mesh>
           <mesh position={[radius * s, 0, 0]}><octahedronGeometry args={[0.065]} /><meshBasicMaterial color={CYAN} /></mesh>
         </group>
       ))}

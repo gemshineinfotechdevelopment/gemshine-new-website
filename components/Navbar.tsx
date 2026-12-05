@@ -2,24 +2,28 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/site";
 import { Magnetic } from "./ui";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   useEffect(() => {
     const on = () => {
       setScrolled(window.scrollY > 24);
+      if (pathname?.startsWith("/services")) { setActive("services"); return; }
+      if (pathname && pathname !== "/") { setActive(""); return; }
       let current = "home";
       for (const n of nav) { const el = document.getElementById(n.id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = n.id; }
       setActive(current);
     };
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
-  }, []);
+  }, [pathname]);
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -34,7 +38,7 @@ export default function Navbar() {
     <header className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${scrolled || open ? "border-neon/25 bg-midnight/85 backdrop-blur-xl" : "border-white/5 bg-white/[0.02] backdrop-blur-sm"}`}>
       <nav aria-label="Main" className="mx-auto flex h-[76px] w-[min(1320px,100%-2rem)] items-center justify-between gap-4">
         <Link href="/#home" onClick={() => setOpen(false)} className="flex items-center gap-3">
-          <img src="/logo.webp" alt="GEMSHINE GS diamond logo" width={517} height={435} className="h-10 w-auto" />
+          <img src="/logo.webp" alt="GEMSHINE GS diamond logo" width={517} height={435} fetchPriority="high" decoding="sync" className="h-10 w-auto" />
           <span className="font-display text-lg font-bold tracking-[0.12em]">{site.name}</span>
         </Link>
         <ul className="hidden items-center gap-7 lg:flex">

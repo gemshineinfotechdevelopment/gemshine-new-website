@@ -42,7 +42,7 @@
   select.field option { background: #020817; }
 
   .grid-bg { background-image: linear-gradient(rgb(0 163 255 / .09) 1px, transparent 1px), linear-gradient(90deg, rgb(0 163 255 / .09) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 72%); }
-  .aurora { background: radial-gradient(40% 50% at 72% 42%, rgb(0 102 255 / .3), transparent 70%), radial-gradient(35% 45% at 18% 80%, rgb(0 229 255 / .1), transparent 70%); animation: drift 16s ease-in-out infinite alternate; }
+  .aurora { background: radial-gradient(40% 50% at 72% 42%, rgb(0 102 255 / .3), transparent 70%), radial-gradient(35% 45% at 18% 80%, rgb(0 229 255 / .1), transparent 70%); animation: drift 16s ease-in-out infinite alternate; will-change: transform; }
 }
 
 @keyframes drift { to { transform: translate3d(-3%, 2%, 0) scale(1.08); } }

@@ -1,5 +1,6 @@
 "use client";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import Link from "next/link";
 import type { PointerEvent } from "react";
 import { services } from "@/lib/site";
 import { Reveal } from "./ui";
@@ -20,25 +21,37 @@ export default function Services() {
       <div className="wrap">
         <Reveal><h2 className="h2">Our Services</h2><p className="lead mt-4">Five connected service areas covering your technology, security, online presence and documentation.</p></Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
-          {services.map((s, i) => (
-            <Reveal key={s.key} delay={(i % 3) * 0.08} className={`[perspective:1200px] ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`}>
-              <article onPointerMove={tilt} onPointerLeave={reset} className="group h-full transition-[transform,filter] duration-200 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] hover:drop-shadow-[0_0_26px_rgb(0_102_255/.5)]">
-                <div className="edge facet h-full [--c:26px]">
-                  <div className="facet relative flex h-full flex-col overflow-hidden bg-[#04102b] p-6 [--c:26px] sm:p-7">
-                    <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100" style={{ background: "radial-gradient(340px circle at var(--mx,50%) var(--my,0%), rgb(0 163 255 / .22), transparent 65%)" }} />
-                    <Visual variant="icon" icon={s.key} className="relative -mt-2 mb-3 h-36 w-full" />
-                    <h3 className="relative text-xl font-semibold leading-snug">{s.title}</h3>
-                    <ul className="relative mt-5 space-y-2.5 text-[0.95rem] text-mist">
-                      {s.items.map((item) => <li key={item} className="flex gap-2.5"><Check className="mt-1 h-4 w-4 shrink-0 text-cyan" aria-hidden />{item}</li>)}
-                    </ul>
-                    <div className="relative mt-auto pt-6">
-                      <a href="#contact" onClick={() => window.dispatchEvent(new CustomEvent("enquire", { detail: s.title }))} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-cyan hover:underline">Enquire about this service<ArrowUpRight className="h-4 w-4" aria-hidden /></a>
+          {services.map((s, i) => {
+            const detailHref = "href" in s ? s.href : undefined;
+            return (
+              <Reveal key={s.key} delay={(i % 3) * 0.04} className={`[perspective:1200px] ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`}>
+                <article onPointerMove={tilt} onPointerLeave={reset} className={`group h-full transition-[transform,filter] duration-200 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] hover:drop-shadow-[0_0_26px_rgb(0_102_255/.5)] ${detailHref ? "cursor-pointer" : ""}`}>
+                  <div className="edge facet h-full [--c:26px]">
+                    <div className="facet relative flex h-full flex-col overflow-hidden bg-[#04102b] p-6 [--c:26px] sm:p-7">
+                      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100" style={{ background: "radial-gradient(340px circle at var(--mx,50%) var(--my,0%), rgb(0 163 255 / .22), transparent 65%)" }} />
+                      <Visual variant="icon" icon={s.key} className="relative -mt-2 mb-3 h-36 w-full" />
+                      <h3 className={`relative text-xl font-semibold leading-snug ${detailHref ? "transition-colors group-hover:text-cyan" : ""}`}>{s.title}</h3>
+                      <ul className="relative mt-5 space-y-2.5 text-[0.95rem] text-mist">
+                        {s.items.map((item) => <li key={item} className="flex gap-2.5"><Check className="mt-1 h-4 w-4 shrink-0 text-cyan" aria-hidden />{item}</li>)}
+                      </ul>
+                      <div className="relative mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+                        {detailHref && (
+                          <Link href={detailHref} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-white transition-colors hover:text-cyan after:absolute after:inset-0 after:z-0">
+                            Explore full details
+                            <ArrowRight className="h-4 w-4 text-cyan" aria-hidden />
+                          </Link>
+                        )}
+                        <a href="#contact" onClick={() => window.dispatchEvent(new CustomEvent("enquire", { detail: s.title }))} className="relative z-10 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold text-cyan hover:underline">
+                          Enquire about this service
+                          <ArrowUpRight className="h-4 w-4" aria-hidden />
+                        </a>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

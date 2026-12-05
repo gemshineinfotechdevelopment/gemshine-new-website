@@ -21,13 +21,13 @@ function Rig({ z, strength, still }: { z: number; strength: number; still: boole
   const intro = useRef(0);
   useFrame(({ camera, clock }, dt) => {
     if (still) { camera.position.set(0, 0, z); camera.lookAt(0, 0, 0); return; }
-    intro.current = Math.min(1, intro.current + Math.min(dt, 0.05) / 2.2);
+    intro.current = Math.min(1, intro.current + Math.min(dt, 0.05) / 0.65);
     const ease = 1 - Math.pow(1 - intro.current, 3);
     const t = clock.elapsedTime;
     const k = 1 - Math.pow(0.03, Math.min(dt, 0.05));
     camera.position.x += (mouse.current.x * strength + Math.sin(t * 0.18) * 0.18 - camera.position.x) * k;
     camera.position.y += (-mouse.current.y * strength * 0.7 + Math.cos(t * 0.23) * 0.12 - camera.position.y) * k;
-    camera.position.z = z + (1 - ease) * 3.5;
+    camera.position.z = z + (1 - ease) * 1.4;
     camera.lookAt(0, 0, 0);
   });
   return null;
@@ -61,9 +61,9 @@ export default function Scene({ variant, icon, reduced, small, onReady }: SceneP
   return (
     <Canvas
       camera={{ position: [0, 0, z], fov: 42 }}
-      dpr={[1, small ? 1.4 : 1.75]}
+      dpr={[1, small ? 1.2 : 1.5]}
       frameloop={reduced ? "demand" : "always"}
-      shadows={variant === "protect" && !small ? "percentage" : false}
+      shadows={false}
       gl={{ antialias: !small, alpha: true, powerPreference: "high-performance" }}
       style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
     >
@@ -73,13 +73,13 @@ export default function Scene({ variant, icon, reduced, small, onReady }: SceneP
       {variant === "hero" && (
         <>
           <Fit width={5.8}>
-            <Globe radius={2.05} dots={small ? 1400 : 2800} />
-            <Network radius={2.07} count={small ? 9 : 18} />
+            <Globe radius={2.05} dots={small ? 850 : 1600} />
+            <Network radius={2.07} count={small ? 7 : 12} />
             <Shield scale={0.92} position={[0, -0.05, 2.15]} />
             <Rings radius={2.65} />
           </Fit>
-          <Particles count={small ? 250 : 700} spread={14} />
-          {!small && <DataStreams count={26} />}
+          <Particles count={small ? 150 : 350} spread={14} />
+          {!small && <DataStreams count={18} />}
           <Floor />
         </>
       )}
@@ -87,25 +87,25 @@ export default function Scene({ variant, icon, reduced, small, onReady }: SceneP
         <>
           <Fit width={small ? 3.5 : 11}>
             <group position={small ? [0, 0, -1] : [-3.1, 0.1, -0.6]}>
-              <Globe radius={1.45} dots={1600} />
-              <Network radius={1.47} count={10} />
+              <Globe radius={1.45} dots={950} />
+              <Network radius={1.47} count={7} />
             </group>
-            <Shield scale={1.12} position={[0, 0.1, 1.2]} castShadow />
+            <Shield scale={1.12} position={[0, 0.1, 1.2]} />
             <group position={[small ? 0 : 3.1, 0, -0.5]} visible={!small}><Firewall /></group>
             <Rings radius={2.15} />
-            <mesh rotation-x={-Math.PI / 2} position-y={-2.15} receiveShadow>
-              <circleGeometry args={[4.5, 64]} />
+            <mesh rotation-x={-Math.PI / 2} position-y={-2.15}>
+              <circleGeometry args={[4.5, 40]} />
               <meshStandardMaterial color="#06173a" roughness={0.45} metalness={0.5} transparent opacity={0.65} />
             </mesh>
-            <spotLight position={[1, 6, 5]} angle={0.5} penumbra={1} intensity={120} color="#8fe9ff" castShadow />
+            <spotLight position={[1, 6, 5]} angle={0.5} penumbra={1} intensity={120} color="#8fe9ff" />
           </Fit>
-          <DataStreams count={small ? 18 : 55} />
-          <Particles count={small ? 150 : 450} spread={15} />
+          <DataStreams count={small ? 12 : 28} />
+          <Particles count={small ? 100 : 220} spread={15} />
           <Floor />
         </>
       )}
-      {variant === "orbit" && (<><Fit width={5.4}><Rings radius={2.35} /><Network radius={2.1} count={7} /></Fit><Particles count={200} spread={8} /></>)}
-      {variant === "cta" && <Wave cols={small ? 60 : 130} rows={small ? 30 : 46} />}
+      {variant === "orbit" && (<><Fit width={5.4}><Rings radius={2.35} /><Network radius={2.1} count={6} /></Fit><Particles count={120} spread={8} /></>)}
+      {variant === "cta" && <Wave cols={small ? 44 : 76} rows={small ? 20 : 28} />}
       {variant === "icon" && icon && <ServiceIcon kind={icon} />}
     </Canvas>
   );

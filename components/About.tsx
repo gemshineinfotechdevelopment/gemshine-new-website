@@ -12,7 +12,7 @@ export default function About() {
           <Visual variant="orbit" className="absolute inset-0" />
           {/* The supplied logo file, unaltered. It only tilts in 3D, never past a readable angle. */}
           <div className="absolute inset-0 grid place-items-center [perspective:1100px]">
-            <img src="/logo.webp" alt="GEMSHINE diamond logo" width={517} height={435} loading="lazy" className="w-[56%] drop-shadow-[0_24px_46px_rgb(0_102_255/.65)] [animation:tilt_9s_ease-in-out_infinite]" />
+            <img src="/logo.webp" alt="GEMSHINE diamond logo" width={517} height={435} decoding="async" className="w-[56%] drop-shadow-[0_24px_46px_rgb(0_102_255/.65)] will-change-transform [animation:tilt_9s_ease-in-out_infinite]" />
           </div>
         </div>
         <Reveal>

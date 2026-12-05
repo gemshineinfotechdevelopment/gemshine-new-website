@@ -11,9 +11,9 @@ function Field({ label, name, required, type = "text", autoComplete }: { label: 
   return <label className="block text-sm font-semibold">{label}{!required && <span className="font-normal text-mist"> (optional)</span>}<input className="field mt-1.5" name={name} type={type} required={required} autoComplete={autoComplete} maxLength={160} /></label>;
 }
 
-export default function ContactForm() {
-  const [mode, setMode] = useState<Mode>("message");
-  const [service, setService] = useState("");
+export default function ContactForm({ initialMode = "message", initialService = "" }: { initialMode?: Mode; initialService?: string }) {
+  const [mode, setMode] = useState<Mode>(initialMode);
+  const [service, setService] = useState(initialService);
   const [status, setStatus] = useState("");
   const [sending, setSending] = useState(false);
   const form = useRef<HTMLFormElement>(null);
