@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight: #020817;
+  --color-midnight: #050D1A;
   --color-abyss: #030712;
-  --color-cyber: #0066ff;
-  --color-cyan: #00e5ff;
-  --color-neon: #00a3ff;
-  --color-mist: #a9bbd6;
+  --color-deep: #001D3D;
+  --color-cyber: #006BFF;
+  --color-cyan: #00D9F5;
+  --color-neon: #00A3FF;
+  --color-mist: #94A3B8;
   --font-display: "Sora Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
 }
@@ -14,14 +15,14 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
   html { background: #030712; scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
-  body { background: #030712; color: #fff; font-family: var(--font-sans); overflow-x: clip; max-width: 100%; -webkit-font-smoothing: antialiased; }
+  body { background: #050D1A; color: #fff; font-family: var(--font-sans); overflow-x: clip; max-width: 100%; -webkit-font-smoothing: antialiased; }
   img, svg, video, canvas { max-width: 100%; }
   img { height: auto; }
   h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; overflow-wrap: break-word; }
   p, li, a, span { overflow-wrap: break-word; }
   section[id] { scroll-margin-top: 76px; }
-  :focus-visible { outline: 2px solid #00e5ff; outline-offset: 3px; }
-  ::selection { background: #0066ff; color: #fff; }
+  :focus-visible { outline: 2px solid #00D9F5; outline-offset: 3px; }
+  ::selection { background: #006BFF; color: #fff; }
 }
 
 @layer components {
@@ -29,24 +30,29 @@
   .h2 { font-size: clamp(1.625rem, 4.2vw, 3.25rem); line-height: 1.14; font-weight: 650; letter-spacing: -0.02em; }
   .lead { color: var(--color-mist); font-size: clamp(0.95rem, 1.35vw, 1.15rem); line-height: 1.75; max-width: 62ch; }
 
-  /* The facet: angled cuts borrowed from the diamond logo. */
+  /* Subtle faceted corners and lightweight enterprise glass surfaces. */
   .facet { --c: 14px; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
-  .glass { background: linear-gradient(150deg, rgb(19 46 94 / .45), rgb(4 12 32 / .6)); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
-  .edge { position: relative; padding: 1px; background: linear-gradient(140deg, rgb(0 229 255 / .55), rgb(0 102 255 / .12) 45%, rgb(0 163 255 / .4)); }
+  .glass { background: linear-gradient(155deg, rgb(0 29 61 / .74), rgb(5 13 26 / .92)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); }
+  .edge { position: relative; padding: 1px; background: linear-gradient(140deg, rgb(0 217 245 / .45), rgb(0 107 255 / .16) 45%, rgb(0 217 245 / .32)); }
 
-  .btn { --c: 10px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 46px; padding: .75rem 1.2rem; font-weight: 700; font-size: .9rem; cursor: pointer; transition: filter .25s, background-color .25s; text-align: center; }
-  .btn-primary { background: linear-gradient(100deg, #0055e0, #0066ff 45%, #007bd6); color: #fff; }
-  .btn-primary:hover { filter: brightness(1.18); }
-  .btn-ghost { background: rgb(0 163 255 / .1); box-shadow: inset 0 0 0 1px rgb(0 229 255 / .45); color: #fff; }
-  .btn-ghost:hover { background: rgb(0 163 255 / .24); }
-  .glow { filter: drop-shadow(0 0 14px rgb(0 102 255 / .65)); display: inline-flex; }
+  .cyber-card { position: relative; border-radius: 1rem; border: 1px solid rgb(0 217 245 / .22); background: linear-gradient(155deg, rgb(0 29 61 / .68), rgb(5 13 26 / .94)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 16px 40px -18px rgb(0 107 255 / .35); transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s ease, box-shadow .25s ease; }
+  .cyber-card-hover:hover { border-color: rgb(0 217 245 / .55); box-shadow: inset 0 1px 0 rgb(0 217 245 / .18), 0 22px 52px -14px rgb(0 107 255 / .48), 0 0 26px -8px rgb(0 217 245 / .3); }
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent, rgb(0 217 245 / .35), rgb(0 107 255 / .4), rgb(0 217 245 / .35), transparent); }
 
-  .field { width: 100%; max-width: 100%; min-height: 48px; background: rgb(2 8 23 / .75); border: 1px solid rgb(120 170 255 / .28); border-radius: 4px; padding: .75rem .85rem; color: #fff; font-size: 1rem; }
-  .field:focus { border-color: #00e5ff; box-shadow: 0 0 0 3px rgb(0 229 255 / .15); outline: none; }
-  select.field option { background: #020817; }
+  .btn { --c: 10px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 46px; padding: .75rem 1.25rem; border-radius: .65rem; font-weight: 700; font-size: .9rem; cursor: pointer; transition: transform .25s ease, filter .25s ease, background-color .25s ease, box-shadow .25s ease, border-color .25s ease; text-align: center; }
+  .btn-primary { background: linear-gradient(105deg, #0055e0, #006BFF 50%, #0099ff); color: #fff; box-shadow: 0 10px 26px -8px rgb(0 107 255 / .7), inset 0 1px 0 rgb(255 255 255 / .22); }
+  .btn-primary:hover { filter: brightness(1.12); transform: translateY(-1px); box-shadow: 0 14px 32px -6px rgb(0 217 245 / .45), 0 8px 24px -6px rgb(0 107 255 / .75); }
+  .btn-ghost { background: rgb(0 29 61 / .45); border: 1px solid rgb(0 217 245 / .38); color: #fff; backdrop-filter: blur(10px); }
+  .btn-ghost:hover { background: rgb(0 107 255 / .22); border-color: rgb(0 217 245 / .75); box-shadow: 0 0 22px -6px rgb(0 217 245 / .45); transform: translateY(-1px); }
+  .glow { filter: drop-shadow(0 0 14px rgb(0 107 255 / .65)); display: inline-flex; }
 
-  .grid-bg { background-image: linear-gradient(rgb(0 163 255 / .09) 1px, transparent 1px), linear-gradient(90deg, rgb(0 163 255 / .09) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 72%); }
-  .aurora { background: radial-gradient(40% 50% at 72% 42%, rgb(0 102 255 / .3), transparent 70%), radial-gradient(35% 45% at 18% 80%, rgb(0 229 255 / .1), transparent 70%); animation: drift 16s ease-in-out infinite alternate; will-change: transform; }
+  .field { width: 100%; max-width: 100%; min-height: 48px; background: rgb(5 13 26 / .82); border: 1px solid rgb(0 163 255 / .26); border-radius: .6rem; padding: .75rem .9rem; color: #fff; font-size: 1rem; transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease; }
+  .field::placeholder { color: rgb(148 163 184 / .6); }
+  .field:focus { border-color: #00D9F5; background: rgb(0 29 61 / .42); box-shadow: 0 0 0 3px rgb(0 217 245 / .16), 0 0 22px -6px rgb(0 107 255 / .45); outline: none; }
+  select.field option { background: #050D1A; color: #fff; }
+
+  .grid-bg { background-image: linear-gradient(rgb(0 163 255 / .08) 1px, transparent 1px), linear-gradient(90deg, rgb(0 163 255 / .08) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 50% 45%, #000 18%, transparent 74%); }
+  .aurora { background: radial-gradient(42% 52% at 72% 42%, rgb(0 107 255 / .3), transparent 70%), radial-gradient(36% 46% at 18% 80%, rgb(0 217 245 / .12), transparent 70%); animation: drift 16s ease-in-out infinite alternate; will-change: transform; }
 }
 
 /* Breakpoint refinements: Small Mobile (320-374), Mobile (375-480), Large Mobile (481-767), Tablet (768-1023), Laptop (1024-1439), Desktop (1440+) */

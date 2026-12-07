@@ -13,10 +13,11 @@ class Boundary extends Component<{ children: ReactNode; fallback: ReactNode }, {
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-/** Mounts a WebGL canvas only while near screen, and pre-warms the chunk when idle. */
+/** Mounts a WebGL canvas only while near screen (debounced across fast scroll jumps), and pre-warms the chunk when idle. */
 export default function Visual({ className = "", ...scene }: { className?: string } & Pick<SceneProps, "variant" | "icon">) {
-  const [ref, near] = useNear<HTMLDivElement>("360px");
+  const [ref, near] = useNear<HTMLDivElement>("100px");
   const [ok, setOk] = useState(false);
+  const [settled, setSettled] = useState(false);
   const [ready, setReady] = useState(false);
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const small = useMedia("(max-width: 767px)");
@@ -32,12 +33,20 @@ export default function Visual({ className = "", ...scene }: { className?: strin
     const id = setTimeout(preload, 400);
     return () => clearTimeout(id);
   }, []);
-  useEffect(() => { if (!near) setReady(false); }, [near]);
+  useEffect(() => {
+    if (!near) {
+      setSettled(false);
+      setReady(false);
+      return;
+    }
+    const id = setTimeout(() => setSettled(true), scene.variant === "hero" ? 0 : 140);
+    return () => clearTimeout(id);
+  }, [near, scene.variant]);
   const fallback = <Fallback variant={scene.variant} icon={scene.icon} />;
   return (
     <div ref={ref} aria-hidden className={className}>
       {!ready && fallback}
-      {ok && near && (
+      {ok && near && settled && (
         <Boundary fallback={fallback}>
           <Scene {...scene} reduced={reduced} small={small} onReady={() => setReady(true)} />
         </Boundary>

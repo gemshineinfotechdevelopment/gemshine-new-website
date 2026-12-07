@@ -44,13 +44,19 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="home" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden bg-midnight pt-[76px]">
+    <section id="home" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-b from-[#050D1A] via-[#050D1A] to-[#030712] pt-[76px]">
       <div aria-hidden className="aurora absolute inset-0" />
+      <div aria-hidden className="pointer-events-none absolute -left-32 top-24 h-[440px] w-[440px] rounded-full" style={{ background: "radial-gradient(circle, rgb(0 107 255 / .22), transparent 68%)" }} />
+      <div aria-hidden className="pointer-events-none absolute right-[6%] top-[20%] h-[480px] w-[480px] rounded-full" style={{ background: "radial-gradient(circle, rgb(0 217 245 / .14), transparent 68%)" }} />
       <div aria-hidden className="grid-bg absolute inset-0" />
       <BinaryRain />
-      <div className="relative z-10 mx-auto grid w-[min(1320px,100%-1.5rem)] items-center gap-6 py-8 sm:w-[min(1320px,100%-2.5rem)] lg:grid-cols-[1.02fr_1fr] lg:gap-4 lg:py-6">
+      <div className="relative z-10 mx-auto grid w-[min(1320px,100%-1.5rem)] items-center gap-6 py-8 sm:w-[min(1320px,100%-2.5rem)] lg:grid-cols-[1.04fr_0.96fr] lg:gap-4 lg:py-6">
         <div className="min-w-0">
-          <h1 className="hero-in text-[clamp(1.95rem,6vw,5rem)] font-bold leading-[1.06] tracking-[-0.03em]">
+          <div className="hero-in inline-flex max-w-full items-center gap-2 rounded-full border border-cyan/30 bg-[#001D3D]/75 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-cyan">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-cyan shadow-[0_0_10px_#00D9F5]" />
+            <span>Enterprise Cybersecurity &amp; Integrated IT</span>
+          </div>
+          <h1 className="hero-in mt-5 text-[clamp(1.95rem,6vw,5rem)] font-bold leading-[1.06] tracking-[-0.03em]">
             <span className="bg-gradient-to-br from-white via-white to-[#8fdcff] bg-clip-text text-transparent">SECURE YOUR DIGITAL FUTURE</span>
           </h1>
           <p className="hero-in font-display mt-5 max-w-xl text-base font-medium leading-relaxed text-cyan min-[480px]:text-lg sm:mt-6 sm:text-xl">{site.tagline}</p>
@@ -64,7 +70,12 @@ export default function Hero() {
           <Visual variant="hero" className="absolute inset-0 lg:-inset-x-10" />
           {panels.map(({ icon: Icon, label, pos, depth }) => (
             <div key={label} data-depth={depth} className={`hero-float pointer-events-none absolute hidden max-w-[calc(100%-1rem)] sm:block ${pos}`}>
-              <div className="hero-panel edge facet"><div className="glass facet flex items-center gap-2.5 px-3 py-2.5 lg:gap-3 lg:px-4 lg:py-3"><Icon className="h-4 w-4 shrink-0 text-cyan lg:h-5 lg:w-5" aria-hidden /><span className="text-xs font-bold lg:text-sm">{label}</span></div></div>
+              <div className="hero-panel rounded-xl bg-gradient-to-r from-cyan/45 to-cyber/30 p-px shadow-[0_14px_34px_-10px_rgb(0_107_255/.5)]">
+                <div className="glass flex items-center gap-2.5 rounded-[calc(0.75rem-1px)] px-3.5 py-2.5 lg:gap-3 lg:px-4 lg:py-3">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-cyan/35 bg-[#001D3D]/80 text-cyan"><Icon className="h-4 w-4" aria-hidden /></span>
+                  <span className="text-xs font-bold text-white lg:text-sm">{label}</span>
+                </div>
+              </div>
             </div>
           ))}
         </div>

@@ -19,7 +19,7 @@ export default function Fallback({ variant, icon }: { variant: "hero" | "protect
     if (img) {
       return (
         <div aria-hidden className="absolute inset-0 grid place-items-center [perspective:900px]">
-          <img src={img.src} alt="" width={img.w} height={img.h} className="h-28 w-auto drop-shadow-[0_12px_28px_rgb(0_102_255/.65)] [animation:spin-y_10s_linear_infinite]" />
+          <img src={img.src} alt="" width={img.w} height={img.h} loading="lazy" decoding="async" className="h-28 w-auto drop-shadow-[0_12px_28px_rgb(0_102_255/.65)] [animation:spin-y_10s_linear_infinite]" />
         </div>
       );
     }

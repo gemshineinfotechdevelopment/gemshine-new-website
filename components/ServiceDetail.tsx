@@ -45,7 +45,7 @@ import {
 import Link from "next/link";
 import { useState } from "react";
 import ContactForm from "./ContactForm";
-import { Magnetic, Reveal } from "./ui";
+import { CircuitBackdrop, Magnetic, Reveal } from "./ui";
 import Visual from "./Visual";
 import { serviceDetails, type DetailIcon, type ServiceCapability } from "@/lib/service-details";
 import { fullAddress, services, site, whatsappUrl } from "@/lib/site";
@@ -90,10 +90,9 @@ function CapabilityCard({ cap, index }: { cap: ServiceCapability; index: number 
   const Icon = iconMap[cap.icon];
   return (
     <Reveal delay={(index % 3) * 0.04} className="h-full">
-      <article className="edge facet h-full [--c:18px] sm:[--c:24px]">
-        <div className="facet flex h-full flex-col bg-[#04102b] p-5 [--c:18px] sm:p-7 sm:[--c:24px]">
+      <article className="cyber-card cyber-card-hover flex h-full flex-col p-5 sm:p-7">
           <div className="flex items-center gap-3.5">
-            <div className="grid h-12 w-12 shrink-0 place-items-center border border-cyan/40 bg-cyber/15 shadow-[0_0_20px_rgb(0_102_255/.3)]">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-cyan/40 bg-[#001D3D]/80 shadow-[0_0_20px_rgb(0_107_255/.3)]">
               <Icon className="h-6 w-6 text-cyan" aria-hidden />
             </div>
             <h3 className="text-xl font-semibold leading-snug">{cap.title}</h3>
@@ -113,7 +112,6 @@ function CapabilityCard({ cap, index }: { cap: ServiceCapability; index: number 
               <span className="text-mist">{cap.outcome}</span>
             </div>
           </div>
-        </div>
       </article>
     </Reveal>
   );
@@ -130,9 +128,11 @@ export default function ServiceDetail({ slug }: { slug: string }) {
   return (
     <main id="main">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-midnight pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pb-28">
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#050D1A] via-[#050D1A] to-[#030712] pb-16 pt-28 sm:pb-24 sm:pt-36 lg:pb-28">
         <div aria-hidden className="aurora absolute inset-0" />
+        <div aria-hidden className="pointer-events-none absolute -left-24 top-24 h-[420px] w-[420px] rounded-full" style={{ background: "radial-gradient(circle, rgb(0 107 255 / .22), transparent 68%)" }} />
         <div aria-hidden className="grid-bg absolute inset-0 opacity-70" />
+        <CircuitBackdrop />
         <div className="wrap relative z-10">
           <Link href="/#services" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan transition-colors hover:text-white">
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />
@@ -141,7 +141,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
 
           <div className="mt-6 grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
             <div className="min-w-0">
-              <p className="inline-flex max-w-full items-center gap-2 border border-cyan/35 bg-cyber/15 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-cyan sm:px-3.5 sm:text-xs sm:tracking-[0.14em]">
+              <p className="inline-flex max-w-full items-center gap-2 rounded-full border border-cyan/35 bg-[#001D3D]/75 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-cyan sm:px-3.5 sm:text-xs sm:tracking-[0.14em]">
                 <EyebrowIcon className="h-4 w-4 shrink-0" aria-hidden />
                 <span>{detail.eyebrow}</span>
               </p>
@@ -153,13 +153,13 @@ export default function ServiceDetail({ slug }: { slug: string }) {
               <p className="lead mt-5 sm:mt-6">{detail.heroSummary}</p>
               <div className="mt-7 flex flex-col gap-3.5 sm:mt-8 sm:flex-row sm:gap-4">
                 <Magnetic glow className="w-full sm:w-auto">
-                  <a href="#service-enquiry" className="btn btn-primary facet w-full sm:w-auto">
+                  <a href="#service-enquiry" className="btn btn-primary w-full sm:w-auto">
                     {detail.primaryCtaLabel}
                     <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
                   </a>
                 </Magnetic>
                 <Magnetic className="w-full sm:w-auto">
-                  <a href={whatsappUrl(detail.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost facet w-full sm:w-auto">
+                  <a href={whatsappUrl(detail.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full sm:w-auto">
                     <MessageCircle className="h-4 w-4 shrink-0 text-cyan" aria-hidden />
                     Chat on WhatsApp
                   </a>
@@ -173,20 +173,20 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                   ["Deliverables", "#deliverables"],
                   ["FAQ", "#faq"],
                 ].map(([label, href]) => (
-                  <a key={href} href={href} className="inline-flex min-h-10 items-center border border-neon/25 bg-white/[0.03] px-3 py-1.5 font-semibold text-mist transition-colors hover:border-cyan/60 hover:text-cyan sm:px-3.5 sm:py-2">
+                  <a key={href} href={href} className="inline-flex min-h-10 items-center rounded-lg border border-neon/25 bg-[#001D3D]/35 px-3 py-1.5 font-semibold text-mist transition-colors hover:border-cyan/60 hover:text-cyan sm:px-3.5 sm:py-2">
                     {label}
                   </a>
                 ))}
               </nav>
             </div>
 
-            <div className="edge facet min-w-0 [--c:20px] sm:[--c:28px]">
-              <div className="glass facet p-5 [--c:20px] sm:p-8 sm:[--c:28px]">
+            <div className="min-w-0 rounded-2xl bg-gradient-to-br from-cyan/45 via-cyber/20 to-neon/40 p-px shadow-[0_24px_60px_-16px_rgb(0_107_255/.45)]">
+              <div className="glass rounded-[calc(1rem-1px)] p-5 sm:p-8">
                 <Visual variant="icon" icon={detail.key} className="relative mx-auto h-44 w-full" />
                 <h2 className="mt-2 text-center font-display text-lg font-semibold text-white">{detail.showcaseTitle}</h2>
                 <div className="mt-5 grid gap-3 sm:grid-cols-2">
                   {detail.showcasePillars.map((pillar) => (
-                    <div key={pillar.label} className="border border-neon/25 bg-midnight/70 p-4">
+                    <div key={pillar.label} className="rounded-xl border border-neon/25 bg-[#050D1A]/80 p-4">
                       <p className="text-xs font-bold uppercase tracking-[0.12em] text-cyan">{pillar.label}</p>
                       <p className="mt-1.5 text-sm text-mist">{pillar.text}</p>
                     </div>
@@ -264,12 +264,10 @@ export default function ServiceDetail({ slug }: { slug: string }) {
               const Icon = iconMap[d.icon];
               return (
                 <Reveal key={d.title} delay={(i % 3) * 0.06} className="min-w-0">
-                  <div className="edge facet h-full [--c:14px] sm:[--c:18px]">
-                    <div className="facet h-full bg-[#04102b] p-5 [--c:14px] sm:p-6 sm:[--c:18px]">
-                      <Icon className="h-6 w-6 text-cyan" aria-hidden />
-                      <h3 className="mt-4 text-lg font-semibold">{d.title}</h3>
-                      <p className="mt-2 text-[0.95rem] leading-relaxed text-mist">{d.text}</p>
-                    </div>
+                  <div className="cyber-card cyber-card-hover h-full p-5 sm:p-6">
+                    <span className="grid h-11 w-11 place-items-center rounded-xl border border-cyan/35 bg-[#001D3D]/70 text-cyan"><Icon className="h-5 w-5" aria-hidden /></span>
+                    <h3 className="mt-4 text-lg font-semibold">{d.title}</h3>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-mist">{d.text}</p>
                   </div>
                 </Reveal>
               );
@@ -288,12 +286,13 @@ export default function ServiceDetail({ slug }: { slug: string }) {
           <div className="mt-8 space-y-3 sm:mt-10">
             {detail.faqs.map((item, i) => {
               const isOpen = openFaq === i;
+              const panelId = `faq-panel-${i}`;
               return (
-                <div key={item.q} className="edge facet [--c:12px] sm:[--c:14px]">
-                  <div className="facet bg-[#04102b] [--c:12px] sm:[--c:14px]">
+                <div key={item.q} className="cyber-card overflow-hidden">
                     <button
                       type="button"
                       aria-expanded={isOpen}
+                      aria-controls={panelId}
                       onClick={() => setOpenFaq(isOpen ? null : i)}
                       className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-3 px-4 py-3.5 text-left font-display text-sm font-semibold transition-colors hover:text-cyan sm:min-h-16 sm:gap-4 sm:px-6 sm:py-4 sm:text-base"
                     >
@@ -303,6 +302,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                     <AnimatePresence initial={false}>
                       {isOpen && (
                         <motion.div
+                          id={panelId}
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
@@ -313,7 +313,6 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                         </motion.div>
                       )}
                     </AnimatePresence>
-                  </div>
                 </div>
               );
             })}
@@ -322,9 +321,11 @@ export default function ServiceDetail({ slug }: { slug: string }) {
       </section>
 
       {/* Direct Service Enquiry & Other Services */}
-      <section id="service-enquiry" className="relative border-t border-neon/25 bg-midnight py-16 sm:py-24 lg:py-28">
+      <section id="service-enquiry" className="relative overflow-hidden bg-gradient-to-b from-[#030712] via-[#050D1A] to-[#001D3D]/35 py-16 sm:py-24 lg:py-28">
+        <div aria-hidden className="section-divider absolute inset-x-0 top-0" />
         <div aria-hidden className="aurora absolute inset-0 opacity-65" />
-        <div className="wrap relative">
+        <CircuitBackdrop />
+        <div className="wrap relative z-10">
           <div className="grid items-start gap-8 sm:gap-10 lg:grid-cols-[0.85fr_1.15fr]">
             <div className="min-w-0">
               <Reveal>
@@ -344,11 +345,11 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                 <p className="pt-2 text-sm text-mist">{fullAddress}</p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
-                <a href={whatsappUrl(detail.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost facet">
+                <a href={whatsappUrl(detail.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                   <MessageCircle className="h-5 w-5 text-cyan" aria-hidden />
                   WhatsApp Us Directly
                 </a>
-                <Link href="/#services" className="btn btn-ghost facet">
+                <Link href="/#services" className="btn btn-ghost">
                   <ArrowLeft className="h-4 w-4 text-cyan" aria-hidden />
                   All Services
                 </Link>
@@ -358,7 +359,7 @@ export default function ServiceDetail({ slug }: { slug: string }) {
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {otherServices.map((s) => (
                     <li key={s.key}>
-                      <Link href={s.href} className="inline-flex min-h-10 items-center gap-1.5 border border-neon/25 bg-white/[0.03] px-3 py-1.5 text-sm font-medium text-mist transition-colors hover:border-cyan/60 hover:text-cyan">
+                      <Link href={s.href} className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-neon/25 bg-[#001D3D]/40 px-3 py-1.5 text-sm font-medium text-mist transition-colors hover:border-cyan/60 hover:text-cyan">
                         {s.title}
                         <ArrowRight className="h-3.5 w-3.5 text-cyan" aria-hidden />
                       </Link>

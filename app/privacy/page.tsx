@@ -1,7 +1,27 @@
 import type { Metadata } from "next";
+import ogImg from "@/assets/og.png";
 import { fullAddress, site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "How GEMSHINE INFOTECH handles information you share through this website." };
+const title = "Privacy Policy";
+const description = "How GEMSHINE INFOTECH handles information you share through this website.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: "./" },
+  robots: { index: true, follow: true },
+  openGraph: { type: "website", url: "./", siteName: site.name, title: `${title} | ${site.name}`, description, locale: "en_IN", images: [{ url: ogImg.src, width: 1200, height: 630, alt: `${title} | ${site.name}` }] },
+  twitter: { card: "summary_large_image", title: `${title} | ${site.name}`, description, images: [ogImg.src] },
+};
+
+const breadcrumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
+    { "@type": "ListItem", position: 2, name: "Privacy Policy", item: `${site.url}/privacy/` },
+  ],
+};
 
 const sections: [string, string][] = [
   ["Information you give us", "When you use a contact or business enquiry form, you may share your name, email address, phone number, company name, the service you need, your timeline and your message. You can also contact us by phone, email or WhatsApp."],
@@ -16,11 +36,28 @@ const sections: [string, string][] = [
 
 export default function Privacy() {
   return (
-    <main id="main" className="wrap !max-w-3xl pb-16 pt-28 sm:pb-24 sm:pt-36">
-      <h1 className="h2">Privacy Policy</h1>
-      <p className="mt-4 text-mist">Last updated: 30 November 2026</p>
-      {sections.map(([h, p]) => <section key={h} className="mt-10"><h2 className="text-xl font-semibold">{h}</h2><p className="lead mt-3">{p}</p></section>)}
-      <section className="mt-10"><h2 className="text-xl font-semibold">Contact</h2><p className="lead mt-3">{site.name}, {fullAddress} Email <a className="text-cyan underline" href={`mailto:${site.email}`}>{site.email}</a> or call <a className="text-cyan underline" href={site.phoneHref}>{site.phone}</a>.</p></section>
+    <main id="main" className="relative overflow-hidden bg-gradient-to-b from-[#050D1A] via-[#030712] to-[#050D1A] pb-16 pt-28 sm:pb-24 sm:pt-36">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd).replace(/</g, "\\u003c") }} />
+      <div className="wrap !max-w-3xl">
+        <p className="inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-[#001D3D]/60 px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-cyan">Legal &amp; Compliance</p>
+        <h1 className="h2 mt-4">Privacy Policy</h1>
+        <p className="mt-4 text-mist">Last updated: 7 December 2026</p>
+        <div className="mt-8 space-y-5">
+          {sections.map(([h, p]) => (
+            <section key={h} className="cyber-card p-5 sm:p-6">
+              <h2 className="text-lg font-semibold text-white sm:text-xl">{h}</h2>
+              <p className="lead mt-2.5 text-sm sm:text-base">{p}</p>
+            </section>
+          ))}
+          <section className="cyber-card p-5 sm:p-6">
+            <h2 className="text-lg font-semibold text-white sm:text-xl">Contact</h2>
+            <p className="lead mt-2.5 text-sm sm:text-base">{site.name}, {fullAddress} Email <a className="text-cyan underline" href={`mailto:${site.email}`}>{site.email}</a> or call <a className="text-cyan underline" href={site.phoneHref}>{site.phone}</a>.</p>
+          </section>
+          <p className="rounded-xl border border-neon/20 bg-[#001D3D]/35 px-4 py-3 text-xs leading-relaxed text-mist">
+            Note: This policy reflects the website&apos;s current technical behaviour. If you connect an external form provider, analytics script, or CRM before launch, update this page and have it reviewed for applicable legal requirements.
+          </p>
+        </div>
+      </div>
     </main>
   );
 }
