@@ -48,23 +48,23 @@ export default function Hero() {
       <div aria-hidden className="aurora absolute inset-0" />
       <div aria-hidden className="grid-bg absolute inset-0" />
       <BinaryRain />
-      <div className="relative z-10 mx-auto grid w-[min(1320px,100%-2.5rem)] items-center gap-2 py-10 lg:grid-cols-[1.02fr_1fr] lg:py-6">
-        <div>
-          <h1 className="hero-in text-[clamp(2.35rem,6.2vw,5rem)] font-bold leading-[1.04] tracking-[-0.03em]">
+      <div className="relative z-10 mx-auto grid w-[min(1320px,100%-1.5rem)] items-center gap-6 py-8 sm:w-[min(1320px,100%-2.5rem)] lg:grid-cols-[1.02fr_1fr] lg:gap-4 lg:py-6">
+        <div className="min-w-0">
+          <h1 className="hero-in text-[clamp(1.95rem,6vw,5rem)] font-bold leading-[1.06] tracking-[-0.03em]">
             <span className="bg-gradient-to-br from-white via-white to-[#8fdcff] bg-clip-text text-transparent">SECURE YOUR DIGITAL FUTURE</span>
           </h1>
-          <p className="hero-in font-display mt-6 max-w-xl text-lg font-medium leading-relaxed text-cyan sm:text-xl">{site.tagline}</p>
-          <p className="hero-in lead mt-4 !max-w-xl">Your trusted partner in IT infrastructure, cybersecurity, digital transformation, web development and integrated business solutions.</p>
-          <div className="hero-in mt-9 flex flex-col gap-4 sm:flex-row">
-            <Button href="#services">Explore Our Services</Button>
-            <Button href="#contact" ghost>Contact Our Experts</Button>
+          <p className="hero-in font-display mt-5 max-w-xl text-base font-medium leading-relaxed text-cyan min-[480px]:text-lg sm:mt-6 sm:text-xl">{site.tagline}</p>
+          <p className="hero-in lead mt-3.5 !max-w-xl sm:mt-4">Your trusted partner in IT infrastructure, cybersecurity, digital transformation, web development and integrated business solutions.</p>
+          <div className="hero-in mt-7 flex flex-col gap-3.5 sm:mt-9 sm:flex-row sm:gap-4">
+            <Button href="#services" className="w-full sm:w-auto">Explore Our Services</Button>
+            <Button href="#contact" ghost className="w-full sm:w-auto">Contact Our Experts</Button>
           </div>
         </div>
-        <div className="relative h-[min(92vw,430px)] sm:h-[520px] lg:h-[min(78vh,680px)]">
+        <div className="relative h-[min(86vw,380px)] min-w-0 sm:h-[480px] lg:h-[min(78vh,680px)]">
           <Visual variant="hero" className="absolute inset-0 lg:-inset-x-10" />
           {panels.map(({ icon: Icon, label, pos, depth }) => (
-            <div key={label} data-depth={depth} className={`hero-float pointer-events-none absolute hidden sm:block ${pos}`}>
-              <div className="hero-panel edge facet"><div className="glass facet flex items-center gap-3 px-4 py-3"><Icon className="h-5 w-5 text-cyan" aria-hidden /><span className="text-sm font-bold">{label}</span></div></div>
+            <div key={label} data-depth={depth} className={`hero-float pointer-events-none absolute hidden max-w-[calc(100%-1rem)] sm:block ${pos}`}>
+              <div className="hero-panel edge facet"><div className="glass facet flex items-center gap-2.5 px-3 py-2.5 lg:gap-3 lg:px-4 lg:py-3"><Icon className="h-4 w-4 shrink-0 text-cyan lg:h-5 lg:w-5" aria-hidden /><span className="text-xs font-bold lg:text-sm">{label}</span></div></div>
             </div>
           ))}
         </div>

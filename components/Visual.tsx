@@ -33,7 +33,7 @@ export default function Visual({ className = "", ...scene }: { className?: strin
     return () => clearTimeout(id);
   }, []);
   useEffect(() => { if (!near) setReady(false); }, [near]);
-  const fallback = <Fallback variant={scene.variant} />;
+  const fallback = <Fallback variant={scene.variant} icon={scene.icon} />;
   return (
     <div ref={ref} aria-hidden className={className}>
       {!ready && fallback}

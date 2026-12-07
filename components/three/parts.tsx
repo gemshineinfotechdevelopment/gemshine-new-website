@@ -1,6 +1,6 @@
 "use client";
 import { useFrame } from "@react-three/fiber";
-import { useLayoutEffect, useMemo, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef, useEffect } from "react";
 import * as THREE from "three";
 
 const CYAN = "#00e5ff", BLUE = "#0066ff", NEON = "#00a3ff";
@@ -115,6 +115,48 @@ export function Shield({ scale = 1, position = [0, 0, 0] as [number, number, num
       <lineLoop geometry={geo.inner} position-z={0.08}><lineBasicMaterial color={CYAN} transparent opacity={0.45} /></lineLoop>
       <mesh geometry={geo.check} position-z={0.14} castShadow={castShadow}><meshStandardMaterial color="#c9fbff" emissive={CYAN} emissiveIntensity={1.1} /></mesh>
       <mesh ref={scan} position-z={0.1}><planeGeometry args={[1.75, 0.025]} /><meshBasicMaterial color={CYAN} transparent opacity={0.65} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>
+    </group>
+  );
+}
+
+/** Renders a transparent PNG/WebP image as an extruded, volumetric 3D object with metallic edge layers. */
+export function Image3D({ src, size = 2.35, aspect = 1, position = [0, 0, 0] as [number, number, number], reduced = false }: { src: string; size?: number; aspect?: number; position?: [number, number, number]; reduced?: boolean }) {
+  const ref = useRef<THREE.Group>(null);
+  const tex = useMemo(() => {
+    const t = new THREE.TextureLoader().load(src);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = 8;
+    return t;
+  }, [src]);
+  useEffect(() => () => tex.dispose(), [tex]);
+
+  const depth = 0.14;
+  const innerSlices = useMemo(() => Array.from({ length: 12 }, (_, i) => -depth / 2 + ((i + 1) / 13) * depth), []);
+
+  useFrame(({ clock }, dt) => {
+    if (!ref.current || reduced) return;
+    ref.current.rotation.y += Math.min(dt, 0.05) * 0.65;
+    ref.current.rotation.x = Math.sin(clock.elapsedTime * 0.8) * 0.08;
+    ref.current.position.y = position[1] + Math.sin(clock.elapsedTime * 1.1) * 0.07;
+  });
+
+  const width = size * aspect;
+  return (
+    <group ref={ref} position={position}>
+      <mesh position-z={depth / 2}>
+        <planeGeometry args={[width, size]} />
+        <meshStandardMaterial map={tex} emissive="#0066ff" emissiveMap={tex} emissiveIntensity={0.45} metalness={0.4} roughness={0.22} transparent alphaTest={0.5} />
+      </mesh>
+      <mesh position-z={-depth / 2} rotation-y={Math.PI}>
+        <planeGeometry args={[width, size]} />
+        <meshStandardMaterial map={tex} emissive="#0066ff" emissiveMap={tex} emissiveIntensity={0.45} metalness={0.4} roughness={0.22} transparent alphaTest={0.5} />
+      </mesh>
+      {innerSlices.map((z, i) => (
+        <mesh key={i} position-z={z}>
+          <planeGeometry args={[width, size]} />
+          <meshStandardMaterial map={tex} color="#2d6cb5" emissive="#0044aa" emissiveIntensity={0.35} metalness={0.85} roughness={0.25} transparent alphaTest={0.5} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
     </group>
   );
 }

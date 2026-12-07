@@ -17,19 +17,19 @@ const reset = (e: PointerEvent<HTMLElement>) => { e.currentTarget.style.setPrope
 
 export default function Services() {
   return (
-    <section id="services" className="relative bg-midnight py-24 sm:py-32">
+    <section id="services" className="relative bg-midnight py-16 sm:py-24 lg:py-32">
       <div className="wrap">
-        <Reveal><h2 className="h2">Our Services</h2><p className="lead mt-4">Five connected service areas covering your technology, security, online presence and documentation.</p></Reveal>
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+        <Reveal><h2 className="h2">Our Services</h2><p className="lead mt-4">Four connected service areas covering your technology, security, web &amp; mobile engineering, and online presence.</p></Reveal>
+        <div className="mt-10 grid gap-5 sm:mt-14 sm:gap-6 md:grid-cols-2 lg:grid-cols-6">
           {services.map((s, i) => {
             const detailHref = "href" in s ? s.href : undefined;
             return (
-              <Reveal key={s.key} delay={(i % 3) * 0.04} className={`[perspective:1200px] ${i < 3 ? "lg:col-span-2" : "lg:col-span-3"} ${i === 4 ? "md:col-span-2 lg:col-span-3" : ""}`}>
+              <Reveal key={s.key} delay={(i % 2) * 0.04} className="min-w-0 [perspective:1200px] lg:col-span-3">
                 <article onPointerMove={tilt} onPointerLeave={reset} className={`group h-full transition-[transform,filter] duration-200 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))] hover:drop-shadow-[0_0_26px_rgb(0_102_255/.5)] ${detailHref ? "cursor-pointer" : ""}`}>
-                  <div className="edge facet h-full [--c:26px]">
-                    <div className="facet relative flex h-full flex-col overflow-hidden bg-[#04102b] p-6 [--c:26px] sm:p-7">
+                  <div className="edge facet h-full [--c:18px] sm:[--c:26px]">
+                    <div className="facet relative flex h-full flex-col overflow-hidden bg-[#04102b] p-5 [--c:18px] sm:p-7 sm:[--c:26px]">
                       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100" style={{ background: "radial-gradient(340px circle at var(--mx,50%) var(--my,0%), rgb(0 163 255 / .22), transparent 65%)" }} />
-                      <Visual variant="icon" icon={s.key} className="relative -mt-2 mb-3 h-36 w-full" />
+                      <Visual variant="icon" icon={s.key} className="relative -mt-1 mb-3 h-32 w-full sm:-mt-2 sm:h-36" />
                       <h3 className={`relative text-xl font-semibold leading-snug ${detailHref ? "transition-colors group-hover:text-cyan" : ""}`}>{s.title}</h3>
                       <ul className="relative mt-5 space-y-2.5 text-[0.95rem] text-mist">
                         {s.items.map((item) => <li key={item} className="flex gap-2.5"><Check className="mt-1 h-4 w-4 shrink-0 text-cyan" aria-hidden />{item}</li>)}

@@ -30,19 +30,19 @@ export default function Why() {
   const current = reasons[active];
   const Icon = current.icon;
   return (
-    <section id="why" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="why" className="relative overflow-hidden py-16 sm:py-24 lg:py-32">
       <div className="wrap">
-        <Reveal><h2 className="h2">Why Choose GEMSHINE</h2><p className="lead mt-4">Select a strength to see what it means for your business.</p></Reveal>
-        <div className="mt-12 grid items-center gap-10 lg:grid-cols-2">
-          <ul className="space-y-2.5">
+        <Reveal><h2 className="h2">Why Choose GEMSHINE INFOTECH</h2><p className="lead mt-4">Select a strength to see what it means for your business.</p></Reveal>
+        <div className="mt-10 grid items-center gap-8 sm:mt-12 lg:grid-cols-2 lg:gap-10">
+          <ul className="min-w-0 space-y-2.5">
             {reasons.map((r, i) => (
               <li key={r.title}>
                 <button type="button" aria-pressed={active === i} onClick={() => setActive(i)} onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)} onFocus={() => setActive(i)}
-                  className={`facet flex min-h-16 w-full cursor-pointer items-center gap-4 px-5 py-4 text-left transition-colors [--c:12px] ${active === i ? "bg-gradient-to-r from-cyber/55 to-cyber/10 shadow-[inset_3px_0_0_#00e5ff]" : "bg-white/[0.035] hover:bg-white/[0.07]"}`}>
+                  className={`facet flex min-h-14 w-full cursor-pointer items-center gap-3.5 px-4 py-3.5 text-left transition-colors [--c:12px] sm:min-h-16 sm:gap-4 sm:px-5 sm:py-4 ${active === i ? "bg-gradient-to-r from-cyber/55 to-cyber/10 shadow-[inset_3px_0_0_#00e5ff]" : "bg-white/[0.035] hover:bg-white/[0.07]"}`}>
                   <r.icon className={`h-5 w-5 shrink-0 ${active === i ? "text-cyan" : "text-neon/70"}`} aria-hidden />
-                  <span className="font-display font-semibold">{r.title}</span>
+                  <span className="font-display text-sm font-semibold sm:text-base">{r.title}</span>
                 </button>
-                {active === i && <p className="px-5 pb-2 pt-3 text-mist lg:hidden">{r.text}</p>}
+                {active === i && <p className="px-4 pb-2 pt-3 text-sm text-mist sm:px-5 sm:text-base lg:hidden">{r.text}</p>}
               </li>
             ))}
           </ul>

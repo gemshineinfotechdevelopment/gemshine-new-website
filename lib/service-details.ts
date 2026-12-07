@@ -29,6 +29,7 @@ export type DetailIcon =
   | "shieldAlert"
   | "shieldCheck"
   | "shoppingBag"
+  | "smartphone"
   | "sparkles"
   | "target"
   | "users"
@@ -98,13 +99,13 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
     key: "security",
     title: "IT Support & Cyber Security Audit",
     metaDescription:
-      "Detailed IT infrastructure support, system administration, IT consultation, network security, cyber security auditing, and email/phishing protection by GEMSHINE in Sivakasi, Tamil Nadu.",
+      "Detailed IT infrastructure support, system administration, IT consultation, network security, cyber security auditing, and email/phishing protection by GEMSHINE INFOTECH in Sivakasi, Tamil Nadu.",
     eyebrow: "Core Service Deep Dive",
     eyebrowIcon: "shieldCheck",
     heroSummary:
-      "Keep your day-to-day technology running smoothly while uncovering hidden security vulnerabilities before attackers do. GEMSHINE combines dependable IT infrastructure support and system administration with comprehensive network, endpoint, and email security auditing.",
+      "Keep your day-to-day technology running smoothly while uncovering hidden security vulnerabilities before attackers do. GEMSHINE INFOTECH combines dependable IT infrastructure support and system administration with comprehensive network, endpoint, and email security auditing.",
     primaryCtaLabel: "Request an Audit or Support",
-    whatsappText: "Hello GEMSHINE, I would like to discuss IT Support & Cyber Security Audit services.",
+    whatsappText: "Hello GEMSHINE INFOTECH, I would like to discuss IT Support & Cyber Security Audit services.",
     showcaseTitle: "Two Disciplines, One Integrated Shield",
     showcasePillars: [
       { label: "IT Support", text: "Infrastructure care, system administration, patching, backups & IT consulting." },
@@ -279,7 +280,7 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
       },
       {
         q: "Do you help fix the vulnerabilities found during the audit?",
-        a: "Yes. After delivering the audit report, GEMSHINE can either guide your internal IT staff through remediation or directly implement the fixes—from patching and firewall hardening to configuring SPF/DKIM/DMARC and MFA.",
+        a: "Yes. After delivering the audit report, GEMSHINE INFOTECH can either guide your internal IT staff through remediation or directly implement the fixes—from patching and firewall hardening to configuring SPF/DKIM/DMARC and MFA.",
       },
       {
         q: "Can small and medium-sized businesses benefit, or is this only for large enterprises?",
@@ -287,7 +288,7 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
       },
       {
         q: "How does this connect with ISO certification and IT policy documentation?",
-        a: "Security audits and system administration controls directly support information security management practices (such as ISO 27001 readiness) and pair seamlessly with GEMSHINE's Policy & Documentation and ISO Certification Assistance services.",
+        a: "Security audits and system administration controls directly support information security management practices (such as ISO 27001 readiness) and pair seamlessly with GEMSHINE INFOTECH's Policy & Documentation and ISO Certification Assistance services.",
       },
     ],
     enquiryTitle: "Book Your IT Support or Security Audit",
@@ -300,13 +301,13 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
     key: "web",
     title: "Web Development",
     metaDescription:
-      "Corporate website development, e-commerce platforms, responsive web design, custom web solutions, and website maintenance by GEMSHINE in Sivakasi, Tamil Nadu.",
+      "Corporate website development, e-commerce platforms, responsive web design, custom web solutions, and website maintenance by GEMSHINE INFOTECH in Sivakasi, Tamil Nadu.",
     eyebrow: "Web Engineering & Digital Platforms",
     eyebrowIcon: "code2",
     heroSummary:
-      "Your website is often the first place customers evaluate your credibility. GEMSHINE designs and builds fast, responsive, secure corporate websites, e-commerce stores, and custom web applications tailored to your business workflow.",
+      "Your website is often the first place customers evaluate your credibility. GEMSHINE INFOTECH designs and builds fast, responsive, secure corporate websites, e-commerce stores, and custom web applications tailored to your business workflow.",
     primaryCtaLabel: "Start Your Web Project",
-    whatsappText: "Hello GEMSHINE, I would like to discuss Web Development services for my business.",
+    whatsappText: "Hello GEMSHINE INFOTECH, I would like to discuss Web Development services for my business.",
     showcaseTitle: "Modern Web Architecture Built for Business",
     showcasePillars: [
       { label: "Design & UX", text: "Mobile-first responsive layouts, clear messaging, and conversion-focused journeys." },
@@ -396,7 +397,7 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
             title: "Performance, SEO & Web Security",
             icon: "shieldCheck",
             summary:
-              "Security-conscious web engineering backed by GEMSHINE's IT and cybersecurity expertise—protecting both speed and data.",
+              "Security-conscious web engineering backed by GEMSHINE INFOTECH's IT and cybersecurity expertise—protecting both speed and data.",
             includes: [
               "HTTPS enforcement, security headers, and spam-protected forms",
               "Core Web Vitals tuning for fast loading on mobile networks",
@@ -481,7 +482,7 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
       },
       {
         q: "Do you help with domain registration, hosting, and business email setup?",
-        a: "Yes. Because GEMSHINE also handles IT infrastructure and email security, we can assist with domain/DNS configuration, reliable hosting deployment, SSL certificates, and business email setup.",
+        a: "Yes. Because GEMSHINE INFOTECH also handles IT infrastructure and email security, we can assist with domain/DNS configuration, reliable hosting deployment, SSL certificates, and business email setup.",
       },
       {
         q: "Will my website work properly on mobile phones and load fast on slower networks?",
@@ -492,7 +493,7 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
         a: "We offer Website Maintenance plans covering content updates, security monitoring, backups, and feature additions—or we can train your team to manage routine updates independently.",
       },
     ],
-    enquiryTitle: "Plan Your Website With GEMSHINE",
+    enquiryTitle: "Plan Your Website With GEMSHINE INFOTECH",
     enquiryLead:
       "Share whether you need a corporate website, an e-commerce platform, a redesign, or a custom web application—we will recommend the right architecture and timeline.",
   },
@@ -502,13 +503,13 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
     key: "marketing",
     title: "Digital Marketing & Brand Promotion",
     metaDescription:
-      "Digital marketing, social media management, search engine optimization (SEO), brand identity, and online promotion services by GEMSHINE in Sivakasi, Tamil Nadu.",
+      "Digital marketing, social media management, search engine optimization (SEO), brand identity, and online promotion services by GEMSHINE INFOTECH in Sivakasi, Tamil Nadu.",
     eyebrow: "Growth, Visibility & Brand Strategy",
     eyebrowIcon: "megaphone",
     heroSummary:
-      "Building a great product or service is only half the journey—customers need to find, recognize, and trust you online. GEMSHINE helps businesses grow their digital footprint through cohesive brand identity, search engine optimization, social media management, and targeted online promotion.",
+      "Building a great product or service is only half the journey—customers need to find, recognize, and trust you online. GEMSHINE INFOTECH helps businesses grow their digital footprint through cohesive brand identity, search engine optimization, social media management, and targeted online promotion.",
     primaryCtaLabel: "Grow Your Brand Online",
-    whatsappText: "Hello GEMSHINE, I would like to discuss Digital Marketing & Brand Promotion services.",
+    whatsappText: "Hello GEMSHINE INFOTECH, I would like to discuss Digital Marketing & Brand Promotion services.",
     showcaseTitle: "Consistent Brand Voice Meets Measurable Reach",
     showcasePillars: [
       { label: "Brand & Search", text: "Memorable visual identity paired with long-term organic SEO visibility." },
@@ -695,18 +696,221 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
       "Tell us about your business, target customers, and marketing goals—we will suggest a focused plan across SEO, social media, and online promotion.",
   },
 
+  "mobile-app-development": {
+    slug: "mobile-app-development",
+    key: "mobile",
+    title: "Mobile App Development",
+    metaDescription:
+      "Android and iOS mobile app development, cross-platform React Native and Flutter apps, mobile UI/UX design, API integration, and Play Store/App Store launch by GEMSHINE INFOTECH in Sivakasi, Tamil Nadu.",
+    eyebrow: "Android, iOS & Cross-Platform Engineering",
+    eyebrowIcon: "smartphone",
+    heroSummary:
+      "Reach your customers and streamline field or internal operations directly on their smartphones. GEMSHINE INFOTECH designs and builds fast, intuitive, secure Android and iOS mobile applications tailored to your business goals.",
+    primaryCtaLabel: "Start Your Mobile App",
+    whatsappText: "Hello GEMSHINE INFOTECH, I would like to discuss Mobile App Development services for my business.",
+    showcaseTitle: "Native Performance, Seamless User Experience",
+    showcasePillars: [
+      { label: "Design & Usability", text: "Intuitive mobile UI/UX, smooth navigation, and responsive layouts across screen sizes." },
+      { label: "Engineering & Scale", text: "Reliable Android & iOS builds, secure APIs, push notifications, and store deployment." },
+    ],
+    sections: [
+      {
+        id: "mobile-platforms-ux",
+        eyebrow: "Part 01 · Platforms & Design",
+        title: "Android, iOS & Cross-Platform App Development",
+        lead: "Whether you need a customer-facing app on Google Play and the Apple App Store or an internal business operations app, we build dependable mobile software from concept to release.",
+        capabilities: [
+          {
+            title: "Android & iOS App Development",
+            icon: "smartphone",
+            summary:
+              "Purpose-built mobile apps engineered for smooth everyday performance across modern Android smartphones and Apple iOS devices.",
+            includes: [
+              "Customer-facing ordering, booking, loyalty, and service companion apps",
+              "Internal staff, sales, delivery, and inventory tracking mobile apps",
+              "Offline-friendly data caching and responsive gesture interactions",
+              "Device hardware integration (camera, QR/barcode scanner, GPS, biometrics)",
+            ],
+            outcome: "A reliable mobile product your customers and team enjoy using daily.",
+          },
+          {
+            title: "Cross-Platform Apps (React Native / Flutter)",
+            icon: "layers",
+            summary:
+              "Shared-codebase cross-platform architecture that delivers native-feel Android and iOS apps faster and with lower maintenance overhead.",
+            includes: [
+              "Single unified codebase targeting both Google Play and Apple App Store",
+              "Consistent UI components and smooth 60fps animations across platforms",
+              "Faster feature rollouts and synchronized updates for Android & iOS users",
+              "Clean, modular architecture ready for long-term feature expansion",
+            ],
+            outcome: "Faster time to market across both mobile platforms without maintaining two separate codebases.",
+          },
+          {
+            title: "Mobile UI/UX Design",
+            icon: "layout",
+            summary:
+              "Thumb-friendly interfaces, clear visual hierarchy, and friction-free user flows designed specifically for mobile screens.",
+            includes: [
+              "Interactive wireframes, user journey mapping, and clickable prototypes",
+              "Accessible typography, dark/light contrast, and brand-aligned visual design",
+              "Streamlined onboarding, sign-in, and multi-step checkout/booking screens",
+              "Adaptive layout testing across compact phones, large phones, and tablets",
+            ],
+            outcome: "Higher user adoption and lower drop-off thanks to effortless mobile usability.",
+          },
+        ],
+      },
+      {
+        id: "mobile-backend-launch",
+        eyebrow: "Part 02 · Integrations & Launch",
+        title: "API Integration, Security & App Store Lifecycle",
+        lead: "A great mobile app depends on a secure backend, dependable third-party integrations, and smooth store approvals and updates.",
+        capabilities: [
+          {
+            title: "API & Backend Integration",
+            icon: "server",
+            summary:
+              "Secure data synchronization connecting your mobile app with web portals, cloud databases, payment gateways, and existing business systems.",
+            includes: [
+              "REST/JSON API integration with your website, CRM, ERP, or admin dashboard",
+              "Secure user authentication (OTP, email/password, token-based sessions)",
+              "Payment gateway, SMS/WhatsApp alerts, and Firebase push notifications",
+              "Real-time order/status updates and role-based admin management panels",
+            ],
+            outcome: "Your mobile app, website, and internal operations stay seamlessly synced in real time.",
+          },
+          {
+            title: "App Security & Performance Tuning",
+            icon: "shieldCheck",
+            summary:
+              "Security-conscious mobile engineering backed by GEMSHINE INFOTECH's cybersecurity expertise—protecting user data and app integrity.",
+            includes: [
+              "Encrypted HTTPS communication and secure local token storage",
+              "Input validation, permission minimization, and API rate/access protection",
+              "Startup time optimization, image compression, and memory profiling",
+              "Crash monitoring and diagnostic logging for quick issue resolution",
+            ],
+            outcome: "Fast, stable app releases that protect user privacy and business data.",
+          },
+          {
+            title: "App Store Launch & Maintenance",
+            icon: "rocket",
+            summary:
+              "End-to-end publishing assistance for Google Play Store and Apple App Store, followed by ongoing OS updates and feature support.",
+            includes: [
+              "Store listing preparation (screenshots, app descriptions, privacy declarations)",
+              "Signed release builds, internal testing tracks, and review submission support",
+              "Ongoing compatibility updates for new Android and iOS OS versions",
+              "Bug fixes, dependency upgrades, and incremental feature enhancements",
+            ],
+            outcome: "A stress-free launch and dependable long-term upkeep after release day.",
+          },
+        ],
+      },
+    ],
+    processTitle: "Our Mobile App Development Process",
+    processLead: "A structured, collaborative workflow from idea validation to store launch and ongoing support.",
+    steps: [
+      {
+        n: "01",
+        title: "DISCOVERY & APP SCOPE",
+        icon: "search",
+        desc: "We define user roles, core features, target platforms (Android, iOS, or both), and backend/API requirements.",
+      },
+      {
+        n: "02",
+        title: "UI/UX PROTOTYPING",
+        icon: "layout",
+        desc: "We design mobile screens, navigation flows, and interactive prototypes so you can review the experience early.",
+      },
+      {
+        n: "03",
+        title: "BUILD, API & QA TESTING",
+        icon: "code2",
+        desc: "We develop the mobile app, connect APIs and notifications, and test thoroughly across real Android and iOS devices.",
+      },
+      {
+        n: "04",
+        title: "STORE LAUNCH & SUPPORT",
+        icon: "rocket",
+        desc: "We publish to Google Play and App Store, monitor stability, and support ongoing updates and new features.",
+      },
+    ],
+    deliverablesLead: "Everything required to test, publish, and operate your mobile application reliably.",
+    deliverables: [
+      {
+        icon: "smartphone",
+        title: "Android & iOS App Builds",
+        text: "Production-ready signed APK/AAB and iOS builds tested across multiple screen sizes and OS versions.",
+      },
+      {
+        icon: "layout",
+        title: "Mobile UI/UX Screens",
+        text: "Cohesive, brand-aligned mobile interface screens, app icon assets, and splash screen configuration.",
+      },
+      {
+        icon: "server",
+        title: "Connected Backend / Admin Sync",
+        text: "Configured APIs, authentication, push notifications, and admin management integration.",
+      },
+      {
+        icon: "lock",
+        title: "App Security & Privacy Setup",
+        text: "HTTPS transport security, encrypted storage, permission hygiene, and store data-safety compliance.",
+      },
+      {
+        icon: "rocket",
+        title: "Play Store & App Store Publishing",
+        text: "Complete store submission support including store graphics, compliance checks, and rollout.",
+      },
+      {
+        icon: "wrench",
+        title: "Post-Launch Maintenance",
+        text: "Ongoing OS compatibility updates, crash monitoring, bug fixes, and feature iteration support.",
+      },
+    ],
+    faqLead: "Common questions about Android vs. iOS, timelines, costs, and app store publishing.",
+    faqs: [
+      {
+        q: "Should we build separate native apps or a cross-platform app for Android and iOS?",
+        a: "For most businesses, cross-platform frameworks like React Native or Flutter provide native-level performance across both Android and iOS from a single codebase—reducing build time and ongoing maintenance cost.",
+      },
+      {
+        q: "How long does it take to develop and launch a mobile app?",
+        a: "A focused MVP or business utility app typically takes 4 to 8 weeks. Feature-rich customer apps with custom backends, payments, and store approvals usually take 8 to 14 weeks.",
+      },
+      {
+        q: "Can the mobile app connect to our existing website or billing/ERP system?",
+        a: "Yes. We build and integrate REST APIs so your mobile app shares users, products, orders, or internal records seamlessly with your website or existing software.",
+      },
+      {
+        q: "Do you handle Google Play Store and Apple App Store publishing?",
+        a: "Yes. We assist with developer account setup guidance, store screenshots, privacy policy requirements, release builds, and review submissions until your app is live.",
+      },
+      {
+        q: "Do you provide updates after Android or iOS releases new OS versions?",
+        a: "Yes. Our maintenance plans keep your app updated for new Android/iOS SDK requirements, security patches, bug fixes, and new feature additions.",
+      },
+    ],
+    enquiryTitle: "Plan Your Mobile App With GEMSHINE INFOTECH",
+    enquiryLead:
+      "Tell us about your app idea, target users (customers or internal staff), and whether you need Android, iOS, or both—we will map out the best approach.",
+  },
+
+  /* Commented out while ISO & Policy cards are hidden:
   "iso-certification-assistance": {
     slug: "iso-certification-assistance",
     key: "iso",
     title: "ISO Certification Assistance",
     metaDescription:
-      "ISO certification application support, documentation assistance, compliance preparation, and management system documentation by GEMSHINE in Sivakasi, Tamil Nadu.",
+      "ISO certification application support, documentation assistance, compliance preparation, and management system documentation by GEMSHINE INFOTECH in Sivakasi, Tamil Nadu.",
     eyebrow: "Compliance, Quality & Certification Readiness",
     eyebrowIcon: "award",
     heroSummary:
-      "Preparing for ISO certification can feel overwhelming when documentation, operational records, and audit requirements are scattered. GEMSHINE guides organizations step-by-step through application preparation, management system documentation, and compliance readiness so you approach certification audits with confidence.",
+      "Preparing for ISO certification can feel overwhelming when documentation, operational records, and audit requirements are scattered. GEMSHINE INFOTECH guides organizations step-by-step through application preparation, management system documentation, and compliance readiness so you approach certification audits with confidence.",
     primaryCtaLabel: "Start ISO Preparation",
-    whatsappText: "Hello GEMSHINE, I would like to enquire about ISO Certification Assistance.",
+    whatsappText: "Hello GEMSHINE INFOTECH, I would like to enquire about ISO Certification Assistance.",
     showcaseTitle: "Structured Readiness From Application to Audit",
     showcasePillars: [
       { label: "Documentation & Systems", text: "Clear quality, security, and management system records built around your workflow." },
@@ -762,7 +966,7 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
               "Reviewing existing records to identify missing or outdated documentation",
               "Drafting standardized procedures, checklists, and operational logs",
               "Establishing version control, approval records, and document indexing",
-              "Connecting seamlessly with GEMSHINE's Policy & Documentation Support",
+              "Connecting seamlessly with GEMSHINE INFOTECH's Policy & Documentation Support",
             ],
             outcome: "Complete, well-organized documentation ready for internal review and external audits.",
           },
@@ -846,12 +1050,12 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
     faqLead: "Common questions about ISO standards, preparation timelines, and documentation requirements.",
     faqs: [
       {
-        q: "Which ISO standards can GEMSHINE assist us in preparing for?",
+        q: "Which ISO standards can GEMSHINE INFOTECH assist us in preparing for?",
         a: "We assist businesses with documentation, compliance preparation, and application support for common management system standards such as ISO 9001 (Quality Management) and ISO 27001 (Information Security), as well as related operational compliance frameworks.",
       },
       {
-        q: "Does GEMSHINE issue the ISO certificate directly?",
-        a: "Official ISO certificates are issued by independent accredited certification bodies after their audit. GEMSHINE acts as your preparation, documentation, and compliance assistance partner so you are fully ready for the certification body's assessment.",
+        q: "Does GEMSHINE INFOTECH issue the ISO certificate directly?",
+        a: "Official ISO certificates are issued by independent accredited certification bodies after their audit. GEMSHINE INFOTECH acts as your preparation, documentation, and compliance assistance partner so you are fully ready for the certification body's assessment.",
       },
       {
         q: "How long does ISO preparation usually take?",
@@ -859,7 +1063,7 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
       },
       {
         q: "Can you combine ISO 27001 preparation with a Cyber Security Audit?",
-        a: "Yes. Because GEMSHINE also provides Cyber Security Auditing and IT Policy Creation, we can align technical security controls and required documentation under one roof.",
+        a: "Yes. Because GEMSHINE INFOTECH also provides Cyber Security Auditing and IT Policy Creation, we can align technical security controls and required documentation under one roof.",
       },
     ],
     enquiryTitle: "Prepare for ISO Certification With Clarity",
@@ -872,13 +1076,13 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
     key: "policy",
     title: "Policy & Documentation Support",
     metaDescription:
-      "IT policy creation, information security policies, company documentation, Standard Operating Procedures (SOP), and business process documentation by GEMSHINE.",
+      "IT policy creation, information security policies, company documentation, Standard Operating Procedures (SOP), and business process documentation by GEMSHINE INFOTECH.",
     eyebrow: "Governance, SOPs & Operational Clarity",
     eyebrowIcon: "fileText",
     heroSummary:
-      "Growing businesses run into bottlenecks when critical knowledge lives only in people's heads or informal messages. GEMSHINE creates clear, tailored IT policies, information security policies, Standard Operating Procedures (SOPs), and business process documentation that keep your organization consistent and audit-ready.",
+      "Growing businesses run into bottlenecks when critical knowledge lives only in people's heads or informal messages. GEMSHINE INFOTECH creates clear, tailored IT policies, information security policies, Standard Operating Procedures (SOPs), and business process documentation that keep your organization consistent and audit-ready.",
     primaryCtaLabel: "Request Documentation Support",
-    whatsappText: "Hello GEMSHINE, I would like to enquire about Policy & Documentation Support services.",
+    whatsappText: "Hello GEMSHINE INFOTECH, I would like to enquire about Policy & Documentation Support services.",
     showcaseTitle: "Clear Rules, Repeatable Processes, Reliable Records",
     showcasePillars: [
       { label: "IT & Security Policies", text: "Practical usage, access, backup, password, and information security rules." },
@@ -1051,6 +1255,7 @@ export const serviceDetails: Record<string, ServiceDetailContent> = {
     enquiryLead:
       "Let us know which policies, SOPs, or company documents you need—whether starting from scratch or upgrading existing records.",
   },
+  */
 };
 
 export const serviceSlugs = Object.keys(serviceDetails);

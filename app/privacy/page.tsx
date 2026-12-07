@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { fullAddress, site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Privacy Policy", description: "How GEMSHINE handles information you share through this website." };
+export const metadata: Metadata = { title: "Privacy Policy", description: "How GEMSHINE INFOTECH handles information you share through this website." };
 
 const sections: [string, string][] = [
   ["Information you give us", "When you use a contact or business enquiry form, you may share your name, email address, phone number, company name, the service you need, your timeline and your message. You can also contact us by phone, email or WhatsApp."],
@@ -16,7 +16,7 @@ const sections: [string, string][] = [
 
 export default function Privacy() {
   return (
-    <main id="main" className="wrap !max-w-3xl pb-24 pt-36">
+    <main id="main" className="wrap !max-w-3xl pb-16 pt-28 sm:pb-24 sm:pt-36">
       <h1 className="h2">Privacy Policy</h1>
       <p className="mt-4 text-mist">Last updated: 30 November 2026</p>
       {sections.map(([h, p]) => <section key={h} className="mt-10"><h2 className="text-xl font-semibold">{h}</h2><p className="lead mt-3">{p}</p></section>)}

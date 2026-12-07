@@ -55,40 +55,40 @@ export default function ContactForm({ initialMode = "message", initialService = 
   const viaWhatsApp = () => { if (!form.current?.reportValidity()) return; const { subject, body } = compose(); window.open(whatsappUrl(`${subject}\n\n${body}`), "_blank", "noopener"); };
 
   return (
-    <div className="edge facet [--c:26px]">
-      <div className="facet bg-[#04102b] p-5 [--c:26px] sm:p-8">
+    <div className="edge facet [--c:18px] sm:[--c:26px]">
+      <div className="facet overflow-hidden bg-[#04102b] p-4 [--c:18px] min-[375px]:p-5 sm:p-8 sm:[--c:26px]">
         <div role="group" aria-label="Form type" className="grid grid-cols-2 gap-1 bg-midnight p-1">
           {([["message", "Contact form"], ["business", "Business enquiry"]] as const).map(([m, label]) => (
-            <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setStatus(""); }} className={`min-h-12 cursor-pointer px-2 text-sm font-bold transition-colors ${mode === m ? "bg-cyber text-white" : "text-mist hover:text-white"}`}>{label}</button>
+            <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setStatus(""); }} className={`min-h-11 cursor-pointer px-2 py-2 text-xs font-bold transition-colors sm:min-h-12 sm:text-sm ${mode === m ? "bg-cyber text-white" : "text-mist hover:text-white"}`}>{label}</button>
           ))}
         </div>
-        <form ref={form} onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
+        <form ref={form} onSubmit={submit} className="mt-5 grid gap-4 sm:mt-6 sm:grid-cols-2">
           <Field label="Your name" name="Name" required autoComplete="name" />
           <Field label="Email" name="Email" type="email" required autoComplete="email" />
           <Field label="Phone" name="Phone" type="tel" required={mode === "business"} autoComplete="tel" />
           {mode === "message" ? <Field label="Subject" name="Subject" /> : (
             <>
               <Field label="Company name" name="Company" required autoComplete="organization" />
-              <label className="block text-sm font-semibold">Service needed
+              <label className="block min-w-0 text-sm font-semibold">Service needed
                 <select className="field mt-1.5" name="Service" required value={service} onChange={(e) => setService(e.target.value)}>
                   <option value="" disabled>Choose a service</option>
                   {services.map((s) => <option key={s.key}>{s.title}</option>)}
                   <option>Not sure yet</option>
                 </select>
               </label>
-              <label className="block text-sm font-semibold">Timeline<span className="font-normal text-mist"> (optional)</span>
+              <label className="block min-w-0 text-sm font-semibold">Timeline<span className="font-normal text-mist"> (optional)</span>
                 <select className="field mt-1.5" name="Timeline" defaultValue=""><option value="">Not specified</option><option>As soon as possible</option><option>Within 1 month</option><option>1 to 3 months</option><option>Just exploring</option></select>
               </label>
             </>
           )}
-          <label className="block text-sm font-semibold sm:col-span-2">{mode === "message" ? "Message" : "Project requirements"}
+          <label className="block min-w-0 text-sm font-semibold sm:col-span-2">{mode === "message" ? "Message" : "Project requirements"}
             <textarea className="field mt-1.5 min-h-32" name="Message" required maxLength={1500} />
           </label>
-          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] h-0 w-0" />
-          <p className="text-sm text-mist sm:col-span-2">We use these details only to respond to you. Please do not include passwords or other sensitive information. <Link href="/privacy/" className="text-cyan underline">Privacy Policy</Link></p>
+          <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="sr-only" />
+          <p className="text-xs text-mist sm:col-span-2 sm:text-sm">We use these details only to respond to you. Please do not include passwords or other sensitive information. <Link href="/privacy/" className="text-cyan underline">Privacy Policy</Link></p>
           <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row">
-            <button type="submit" disabled={sending} className="btn btn-primary facet flex-1 disabled:opacity-60">{endpoint ? <Send className="h-4 w-4" aria-hidden /> : <Mail className="h-4 w-4" aria-hidden />}{sending ? "Sending…" : endpoint ? (mode === "message" ? "Send message" : "Send enquiry") : "Send by email"}</button>
-            <button type="button" onClick={viaWhatsApp} className="btn btn-ghost facet flex-1"><MessageCircle className="h-4 w-4" aria-hidden />Send on WhatsApp</button>
+            <button type="submit" disabled={sending} className="btn btn-primary facet w-full flex-1 disabled:opacity-60">{endpoint ? <Send className="h-4 w-4 shrink-0" aria-hidden /> : <Mail className="h-4 w-4 shrink-0" aria-hidden />}{sending ? "Sending…" : endpoint ? (mode === "message" ? "Send message" : "Send enquiry") : "Send by email"}</button>
+            <button type="button" onClick={viaWhatsApp} className="btn btn-ghost facet w-full flex-1"><MessageCircle className="h-4 w-4 shrink-0" aria-hidden />Send on WhatsApp</button>
           </div>
           <p role="status" className="text-sm text-cyan sm:col-span-2">{status}</p>
         </form>
